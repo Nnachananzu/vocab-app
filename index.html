@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>高速大量回転 英単語トレーナー（聞き流し・オフライン対応）</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card-bg: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --success: #16a34a;
+    --success-hover: #15803d;
+    --success-soft: #f0fdf4;
+    --danger: #dc2626;
+    --danger-hover: #b91c1c;
+    --danger-soft: #fef2f2;
+    --amber-bg: #fef3c7;
+    --amber-text: #b45309;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    user-select: none;
+  }
+
+  .app {
+    max-width: 640px;
+    margin: 0 auto;
+    padding-bottom: 28px;
+  }
+
+  /* ヘッダー */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .title-group h1 {
+    font-size: 1.12rem;
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .title-group p {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin: 2px 0 0;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  button:active {
+    transform: scale(0.97);
+  }
+
+  button.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  button.primary:hover {
+    background: var(--primary-hover);
+  }
+
+  button.success {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+
+  button.success:hover {
+    background: var(--success-hover);
+  }
+
+  button.danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+  }
+
+  button.danger:hover {
+    background: var(--danger-hover);
+  }
+
+  /* 範囲・進捗パネル */
+  .panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+
+  .range-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .range-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .range-tab {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .range-tab.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  .status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--muted);
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .status-pill {
+    background: var(--amber-bg);
+    color: var(--amber-text);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 800;
+  }
+
+  /* モード切替バー（3モード対応） */
+  .control-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .seg-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #e2e8f0;
+    padding: 3px;
+    border-radius: 12px;
+    width: 100%;
+  }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    padding: 8px 6px;
+    border-radius: 9px;
+    font-size: 0.8rem;
+    color: #475569;
+    white-space: nowrap;
+  }
+
+  .seg-btn.active {
+    background: var(--card-bg);
+    color: var(--primary);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  /* 音声ON/OFFボタン */
+  .audio-toggle-btn {
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--muted);
+  }
+
+  .audio-toggle-btn.on {
+    background: var(--primary-soft);
+    border-color: #93c5fd;
+    color: var(--primary);
+  }
+
+  /* 絞り込み・シャッフルバー */
+  .filter-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 0 2px;
+    font-size: 0.78rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .toggle-label input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+  }
+
+  /* フラッシュカード本体 */
+  .flashcard {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 20px 18px;
+    box-shadow: var(--shadow);
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.15s ease;
+  }
+
+  .flashcard:active {
+    border-color: #93c5fd;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    gap: 8px;
+  }
+
+  .card-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .word-num {
+    font-weight: 800;
+    background: var(--bg);
+    padding: 3px 8px;
+    border-radius: 8px;
+    color: #475569;
+  }
+
+  .badge {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .badge-none { background: #f1f5f9; color: #475569; }
+  .badge-known { background: var(--success-soft); color: var(--success); }
+  .badge-weak { background: var(--danger-soft); color: var(--danger); }
+
+  /* 単語単体再生ボタン */
+  .speak-word-btn {
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    background: var(--primary-soft);
+    border-color: #bfdbfe;
+    color: var(--primary);
+  }
+
+  .word-area {
+    text-align: center;
+    padding: 14px 0;
+  }
+
+  .word-pos {
+    display: inline-block;
+    font-size: 0.75rem;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 2px 9px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .word-en {
+    font-size: 2.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+    word-break: break-word;
+    color: var(--text);
+  }
+
+  .tap-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .meaning-box {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    display: none;
+  }
+
+  .meaning-box.visible {
+    display: block;
+  }
+
+  .word-ja {
+    font-size: 1.28rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 0 0 12px;
+    line-height: 1.4;
+  }
+
+  .example-controls {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .example-btn {
+    font-size: 0.78rem;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: var(--bg);
+    border-color: var(--border);
+    color: var(--text);
+  }
+
+  .example-box {
+    margin-top: 10px;
+    text-align: left;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 0.88rem;
+    display: none;
+  }
+
+  .example-box.visible {
+    display: block;
+  }
+
+  .example-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .example-en {
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    flex: 1;
+  }
+
+  .speak-ex-btn {
+    padding: 4px 9px;
+    font-size: 0.74rem;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    border-color: #bfdbfe;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+
+  .example-ja {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  /* メインの判定アクションボタン */
+  .action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .action-buttons button {
+    padding: 15px 10px;
+    font-size: 1rem;
+    border-radius: 16px;
+    flex-direction: column;
+    gap: 2px;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+  }
+
+  .btn-subtext {
+    font-size: 0.7rem;
+    font-weight: 500;
+    opacity: 0.9;
+  }
+
+  .sub-nav {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .sub-nav button {
+    padding: 10px 8px;
+    font-size: 0.8rem;
+    background: var(--card-bg);
+  }
+
+  /* ==========================================
+     聞き流しモード専用スタイル
+     ========================================== */
+  .listen-settings {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+
+  .listen-section-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .speak-items-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .check-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .check-chip.checked {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .check-chip input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    margin: 0;
+  }
+
+  .listen-params-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .param-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .param-box label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .param-box select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  /* 聞き流し表示カード */
+  .listen-display-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    transition: border-color 0.2s ease;
+  }
+
+  .listen-display-card.playing {
+    border-color: var(--primary);
+  }
+
+  .listen-now-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--muted);
+  }
+
+  .listen-now-badge.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .listen-line {
+    padding: 8px 10px;
+    border-radius: 12px;
+    margin-top: 8px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .listen-line.speaking {
+    background: var(--primary-soft);
+    outline: 1.5px solid #93c5fd;
+  }
+
+  .listen-word-main {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--text);
+    text-align: center;
+    margin: 4px 0 0;
+  }
+
+  .listen-meaning-main {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-align: center;
+  }
+
+  .listen-ex-en {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .listen-ex-ja {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .listen-player-bar {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr;
+    gap: 10px;
+  }
+
+  .listen-player-bar button {
+    padding: 15px 10px;
+    font-size: 0.95rem;
+    border-radius: 16px;
+  }
+
+  /* 4択クイズ画面 */
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 14px;
+  }
+
+  .quiz-opt {
+    text-align: left;
+    justify-content: flex-start;
+    padding: 14px 16px;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    border: 2px solid var(--border);
+  }
+
+  .quiz-opt.correct {
+    background: var(--success-soft);
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  .quiz-opt.wrong {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  /* 1周完了カード */
+  .complete-card {
+    text-align: center;
+    padding: 28px 18px;
+  }
+
+  .complete-card h2 {
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+  }
+
+  .complete-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .complete-actions button {
+    padding: 13px;
+    font-size: 0.92rem;
+  }
+
+  /* モーダル */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    max-width: 560px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .modal h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+  }
+
+  .modal p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 150px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    user-select: text;
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* 音声設定モーダル用スタイル */
+  .voice-group {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .voice-group-label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .voice-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .voice-row select {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .voice-guide-box {
+    background: var(--primary-soft);
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    color: #1e3a8a;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  /* トースト通知 */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 200;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ヘッダー -->
+  <header>
+    <div class="title-group">
+      <h1>⚡ 高速大量回転 英単語</h1>
+      <p>200語×5日（1,000語）高速回転・聞き流しトレーナー</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="btnOpenVoice">🎙 音声設定</button>
+      <button type="button" id="btnOpenImport">＋ 単語追加</button>
+      <button type="button" id="btnOpenBackup">データ管理</button>
+    </div>
+  </header>
+
+  <!-- 範囲（200語単位）＆周回進捗 -->
+  <section class="panel">
+    <div class="range-tabs" id="rangeTabs"></div>
+    <div class="status-bar">
+      <span class="status-pill" id="roundInfo">第1周目</span>
+      <span id="progressSummary">習得: 0 / 0 ｜ 怪しい: 0</span>
+    </div>
+  </section>
+
+  <!-- 3モード切替バー -->
+  <div class="control-strip">
+    <div class="seg-group">
+      <button type="button" class="seg-btn active" id="modeCardBtn">カードめくり</button>
+      <button type="button" class="seg-btn" id="modeQuizBtn">苦手4択仕上げ</button>
+      <button type="button" class="seg-btn" id="modeListenBtn">🎧 聞き流し</button>
+    </div>
+  </div>
+
+  <!-- 絞り込み・シャッフル・カード自動再生ON/OFF -->
+  <div class="filter-strip" id="filterStrip">
+    <div class="filter-group">
+      <label class="toggle-label">
+        <input type="checkbox" id="weakOnlyToggle">
+        「怪しい」だけ
+      </label>
+      <label class="toggle-label">
+        <input type="checkbox" id="shuffleToggle">
+        シャッフル
+      </label>
+    </div>
+    <div class="filter-group">
+      <button type="button" class="audio-toggle-btn on" id="btnToggleAudio" aria-pressed="true">
+        🔊 自動音声: ON
+      </button>
+      <span id="cardCounterTop" style="font-weight:700; color:var(--muted);">1 / 10</span>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       1. カードめくり画面
+       ========================================== -->
+  <div id="cardView">
+    <div class="flashcard" id="flashcard">
+      <div class="card-top">
+        <div class="card-meta-left">
+          <span class="word-num" id="cardNumber">#001</span>
+          <span class="badge badge-none" id="cardStatusBadge">未チェック</span>
+        </div>
+        <button type="button" class="speak-word-btn" id="btnSpeakWord">🔊 単語</button>
+      </div>
+
+      <div class="word-area">
+        <div class="word-pos" id="cardPos">動詞</div>
+        <div class="word-en" id="cardWord">follow</div>
+        <div class="tap-hint" id="tapHint">カードをタップして意味を表示</div>
+
+        <div class="meaning-box" id="meaningBox">
+          <div class="word-ja" id="cardMeaning">〜の後に続く、〜に従う</div>
+          <div class="example-controls">
+            <button type="button" class="example-btn" id="exampleToggleBtn">例文を見る</button>
+          </div>
+          <div class="example-box" id="exampleBox">
+            <div class="example-header">
+              <div class="example-en" id="exampleEn">Please follow my instructions.</div>
+              <button type="button" class="speak-ex-btn" id="btnSpeakExample">🔊 例文</button>
+            </div>
+            <div class="example-ja" id="exampleJa">私の指示に従ってください。</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height: 4px;"></div>
+    </div>
+
+    <!-- 片手でテンポよく回す大型判定ボタン -->
+    <div class="action-buttons">
+      <button type="button" class="danger" id="btnWeak">
+        <span>まだ怪しい</span>
+        <span class="btn-subtext">後で4択で復習</span>
+      </button>
+      <button type="button" class="success" id="btnKnown">
+        <span>覚えた！次へ</span>
+        <span class="btn-subtext">即座に次の単語へ</span>
+      </button>
+    </div>
+
+    <div class="sub-nav">
+      <button type="button" id="btnPrev">← 前の単語</button>
+      <button type="button" id="btnReveal">意味を表示</button>
+      <button type="button" id="btnNext">次の単語 →</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       2. 苦手4択仕上げ画面
+       ========================================== -->
+  <div id="quizView" class="panel hidden">
+    <div class="card-top">
+      <span id="quizCounter" style="font-weight:700;">苦手4択 1 / 1</span>
+      <span id="quizScore" style="font-weight:700; color:var(--primary);">正解: 0</span>
+    </div>
+    <div class="word-area">
+      <div class="word-pos" id="quizPos">動詞</div>
+      <div class="word-en" id="quizWord">follow</div>
+      <div style="margin-top:6px;">
+        <button type="button" class="speak-word-btn" id="btnQuizSpeak">🔊 発音を聞く</button>
+      </div>
+    </div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div id="quizFeedback" class="example-box"></div>
+    <div style="margin-top: 14px; text-align: right;">
+      <button type="button" class="primary hidden" id="btnQuizNext" style="width:100%; padding:13px;">次の問題へ →</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       3. 聞き流しモード画面
+       ========================================== -->
+  <div id="listenView" class="hidden">
+    <!-- 再生項目＆テンポ設定 -->
+    <div class="listen-settings">
+      <div class="listen-section-title">
+        <span>🎧 読み上げる項目（上から順に再生）</span>
+        <span id="listenCountInfo" style="color:var(--primary);">1 / 10</span>
+      </div>
+      <div class="speak-items-grid" id="speakItemsGrid">
+        <label class="check-chip checked" id="chipEnWord">
+          <input type="checkbox" id="chkEnWord" checked>
+          <span>英単語</span>
+        </label>
+        <label class="check-chip checked" id="chipJaMeaning">
+          <input type="checkbox" id="chkJaMeaning" checked>
+          <span>日本語訳</span>
+        </label>
+        <label class="check-chip" id="chipEnExample">
+          <input type="checkbox" id="chkEnExample">
+          <span>例文英語</span>
+        </label>
+        <label class="check-chip" id="chipJaExample">
+          <input type="checkbox" id="chkJaExample">
+          <span>例文日本語訳</span>
+        </label>
+      </div>
+
+      <div class="listen-params-grid">
+        <div class="param-box">
+          <label for="listenGapSelect">間のポーズ（間隔）</label>
+          <select id="listenGapSelect">
+            <option value="500">0.5秒（超高速）</option>
+            <option value="1000" selected>1.0秒（標準・テンポ良）</option>
+            <option value="1500">1.5秒（思い出す間あり）</option>
+            <option value="2000">2.0秒（じっくり）</option>
+          </select>
+        </div>
+        <div class="param-box">
+          <label for="listenRateSelect">読み上げスピード</label>
+          <select id="listenRateSelect">
+            <option value="0.8">0.8x（ゆっくり）</option>
+            <option value="1.0" selected>1.0x（標準）</option>
+            <option value="1.2">1.2x（やや速い）</option>
+            <option value="1.5">1.5x（高速回転）</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 現在再生中のカード表示 -->
+    <div class="listen-display-card" id="listenDisplayCard">
+      <div class="card-top">
+        <div class="card-meta-left">
+          <span class="word-num" id="listenCardNum">#001</span>
+          <span class="badge badge-none" id="listenStatusBadge">未チェック</span>
+        </div>
+        <span class="listen-now-badge" id="listenStateBadge">⏸ 停止中</span>
+      </div>
+
+      <div class="listen-line" id="lineEnWord">
+        <div style="text-align:center;">
+          <span class="word-pos" id="listenCardPos" style="margin-bottom:2px;">動詞</span>
+        </div>
+        <div class="listen-word-main" id="listenCardWord">follow</div>
+      </div>
+
+      <div class="listen-line" id="lineJaMeaning">
+        <div class="listen-meaning-main" id="listenCardMeaning">〜の後に続く、〜に従う</div>
+      </div>
+
+      <div class="listen-line" id="lineEnExample">
+        <div class="listen-ex-en" id="listenCardExEn">Please follow my instructions carefully.</div>
+      </div>
+
+      <div class="listen-line" id="lineJaExample">
+        <div class="listen-ex-ja" id="listenCardExJa">私の指示に注意深く従ってください。</div>
+      </div>
+    </div>
+
+    <!-- 再生コントロールバー -->
+    <div class="listen-player-bar">
+      <button type="button" id="btnListenPrev">⏮ 前へ</button>
+      <button type="button" class="primary" id="btnListenPlayPause">▶ 聞き流し開始</button>
+      <button type="button" id="btnListenNext">次へ ⏭</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       1周完了画面
+       ========================================== -->
+  <div id="completeView" class="panel complete-card hidden">
+    <div style="font-size: 2.2rem; margin-bottom: 6px;">🎉</div>
+    <h2>このセットの回転が完了しました！</h2>
+    <p id="completeDetail" style="color: var(--muted); font-size: 0.9rem; margin: 6px 0 0;"></p>
+    <div class="complete-actions">
+      <button type="button" class="danger" id="btnFinishWeakQuiz">🎯 「怪しい」単語を4択で仕上げる</button>
+      <button type="button" class="primary" id="btnNextRound">🔄 次の周回へ進む（周回数+1）</button>
+      <button type="button" id="btnRestartSameRound">同じ周回を最初からやり直す</button>
+    </div>
+  </div>
+</div>
+
+<!-- 単語追加モーダル -->
+<div class="modal-backdrop" id="importModal">
+  <div class="modal">
+    <h3>単語データの一括登録・追加</h3>
+    <p>1行につき「番号」「英単語」「意味」（任意で「品詞」「例文」「和訳」）をタブまたはカンマ区切りで貼り付けてください。<br>例：<code>1	follow	〜の後に続く、〜に従う	動詞	Please follow me.	私についてきて。</code></p>
+    <textarea id="importTextarea" placeholder="1	follow	〜の後に続く、〜に従う&#10;2	consider	〜を考慮する&#10;3	increase	増える、〜を増やす"></textarea>
+    <div class="modal-footer">
+      <button type="button" id="btnCloseImport">キャンセル</button>
+      <button type="button" id="btnAppendWords">今の単語に追加</button>
+      <button type="button" class="primary" id="btnReplaceWords">既存を置き換えて登録</button>
+    </div>
+  </div>
+</div>
+
+<!-- バックアップ・データ管理モーダル -->
+<div class="modal-backdrop" id="backupModal">
+  <div class="modal">
+    <h3>学習データ・単語データのバックアップ</h3>
+    <p>下のテキストをコピーしてメモ帳などに保存しておくと、いつでも登録単語や周回進捗を復元できます。</p>
+    <textarea id="backupTextarea"></textarea>
+    <div class="modal-footer">
+      <button type="button" id="btnResetProgress" style="color:var(--danger); border-color:#fca5a5;">進捗だけリセット</button>
+      <button type="button" id="btnCopyBackup">テキストをコピー</button>
+      <button type="button" id="btnRestoreBackup">この内容から復元</button>
+      <button type="button" class="primary" id="btnCloseBackup">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- 音声（ボイス）設定モーダル -->
+<div class="modal-backdrop" id="voiceModal">
+  <div class="modal">
+    <h3>🎙 音声（ボイス）の選択・試し聞き</h3>
+    <p>端末に入っている音声データから、カードめくりや聞き流しで使う声を選べます（オフライン対応）。</p>
+
+    <div class="voice-group">
+      <label class="voice-group-label" for="selectEnVoice">🇺🇸 英語ボイス（英単語・例文英語）</label>
+      <div class="voice-row">
+        <select id="selectEnVoice">
+          <option value="">自動選択（標準）</option>
+        </select>
+        <button type="button" class="primary" id="btnTestEnVoice" style="flex-shrink:0;">🔊 テスト再生</button>
+      </div>
+    </div>
+
+    <div class="voice-group">
+      <label class="voice-group-label" for="selectJaVoice">🇯🇵 日本語ボイス（日本語訳・例文和訳）</label>
+      <div class="voice-row">
+        <select id="selectJaVoice">
+          <option value="">自動選択（標準）</option>
+        </select>
+        <button type="button" class="primary" id="btnTestJaVoice" style="flex-shrink:0;">🔊 テスト再生</button>
+      </div>
+    </div>
+
+    <div class="voice-guide-box">
+      <strong>💡 iPhoneでより自然な声を追加する方法：</strong><br>
+      iPhoneの<strong>「設定」＞「アクセシビリティ」＞「読み上げコンテンツ」＞「声」＞「日本語」</strong>から、「Kyoko（拡張）」や「Otoya（拡張）」「Siri」をダウンロードすると、このプルダウンから選べるようになります。
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" id="btnRefreshVoices">一覧を再読み込み</button>
+      <button type="button" class="primary" id="btnCloseVoice">完了</button>
+    </div>
+  </div>
+</div>
+
+<!-- トースト通知 -->
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "vocab_rotator_offline_v4";
+const BLOCK_SIZE = 200;
+
+const SAMPLE_WORDS = [
+  { id: 1, word: "follow", pos: "動詞", meaning: "〜の後に続く、〜に従う", exEn: "Please follow my instructions carefully.", exJa: "私の指示に注意深く従ってください。" },
+  { id: 2, word: "consider", pos: "動詞", meaning: "〜を考慮する、〜だと思う", exEn: "We need to consider all the options.", exJa: "すべての選択肢を検討する必要がある。" },
+  { id: 3, word: "increase", pos: "動詞/名詞", meaning: "増える、〜を増やす、増加", exEn: "Sales increased rapidly last month.", exJa: "先月は売上が急速に増加した。" },
+  { id: 4, word: "expect", pos: "動詞", meaning: "〜を予期する、〜を期待する", exEn: "I expect it will rain tomorrow.", exJa: "明日は雨が降ると思う。" },
+  { id: 5, word: "decide", pos: "動詞", meaning: "〜を決意する、決定する", exEn: "She decided to study abroad next year.", exJa: "彼女は来年留学することを決心した。" },
+  { id: 6, word: "develop", pos: "動詞", meaning: "発達する、〜を発達させる、開発する", exEn: "The company developed a new app.", exJa: "その会社は新しいアプリを開発した。" },
+  { id: 7, word: "provide", pos: "動詞", meaning: "〜を供給する、与える", exEn: "The hotel provides free Wi-Fi for guests.", exJa: "そのホテルは宿泊客に無料Wi-Fiを提供している。" },
+  { id: 8, word: "continue", pos: "動詞", meaning: "続く、〜を続ける", exEn: "Please continue reading the book.", exJa: "その本を読み続けてください。" },
+  { id: 9, word: "include", pos: "動詞", meaning: "〜を含む、含める", exEn: "The price includes tax and shipping.", exJa: "その価格には税金と送料が含まれている。" },
+  { id: 10, word: "remain", pos: "動詞", meaning: "〜のままでいる、残る", exEn: "Please remain seated until the plane stops.", exJa: "飛行機が停止するまで着席したままでいてください。" }
+];
+
+let state = loadState();
+
+function defaultState() {
+  return {
+    words: SAMPLE_WORDS.slice(),
+    rangeIndex: 0,
+    rounds: {},       // rangeIndex -> round number (1-based)
+    status: {},       // wordId -> "known" | "weak"
+    weakOnly: false,
+    shuffle: false,
+    mode: "card",     // "card" | "quiz" | "listen"
+    audioAuto: true,  // カードめくり時の自動音声ON/OFF
+    voicePrefs: {
+      enVoiceURI: "",
+      jaVoiceURI: ""
+    },
+    listenOpts: {
+      enWord: true,
+      jaMeaning: true,
+      enExample: false,
+      jaExample: false,
+      gapMs: 1000,
+      rate: 1.0
+    }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const merged = Object.assign(defaultState(), parsed);
+    merged.listenOpts = Object.assign(defaultState().listenOpts, parsed.listenOpts || {});
+    merged.voicePrefs = Object.assign(defaultState().voicePrefs, parsed.voicePrefs || {});
+    return merged;
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    // ストレージ制限時は無視
+  }
+}
+
+// ==========================================
+// オフライン音声読み上げエンジン（ボイス選択・iOS Safari非同期ロード対応）
+// ==========================================
+let availableVoices = [];
+let enVoice = null;
+let jaVoice = null;
+
+function resolveSelectedVoices() {
+  if (!availableVoices || availableVoices.length === 0) {
+    enVoice = null;
+    jaVoice = null;
+    return;
+  }
+
+  // 英語ボイスの解決
+  const savedEn = state.voicePrefs && state.voicePrefs.enVoiceURI;
+  if (savedEn) {
+    enVoice = availableVoices.find(v => v.voiceURI === savedEn || v.name === savedEn) || null;
+  } else {
+    enVoice = null;
+  }
+  if (!enVoice) {
+    enVoice =
+      availableVoices.find(v => v.lang === "en-US" && /Enhanced|Premium|Siri|Samantha/i.test(v.name)) ||
+      availableVoices.find(v => v.lang === "en-US" && v.localService) ||
+      availableVoices.find(v => v.lang === "en-US") ||
+      availableVoices.find(v => v.lang && v.lang.startsWith("en")) ||
+      null;
+  }
+
+  // 日本語ボイスの解決
+  const savedJa = state.voicePrefs && state.voicePrefs.jaVoiceURI;
+  if (savedJa) {
+    jaVoice = availableVoices.find(v => v.voiceURI === savedJa || v.name === savedJa) || null;
+  } else {
+    jaVoice = null;
+  }
+  if (!jaVoice) {
+    jaVoice =
+      availableVoices.find(v => v.lang && v.lang.startsWith("ja") && /Enhanced|Premium|Siri|Otoya|Kyoko/i.test(v.name)) ||
+      availableVoices.find(v => v.lang === "ja-JP" && v.localService) ||
+      availableVoices.find(v => v.lang === "ja-JP") ||
+      availableVoices.find(v => v.lang && v.lang.startsWith("ja")) ||
+      null;
+  }
+}
+
+function populateVoiceDropdowns() {
+  const enSelect = document.getElementById("selectEnVoice");
+  const jaSelect = document.getElementById("selectJaVoice");
+  if (!enSelect || !jaSelect) return;
+
+  const enList = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+  const jaList = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith("ja"));
+
+  // 英語プルダウン構築
+  enSelect.innerHTML = '<option value="">自動選択（端末の推奨英語ボイス）</option>';
+  enList.forEach(v => {
+    const opt = document.createElement("option");
+    opt.value = v.voiceURI;
+    const isRecommended = /Enhanced|Premium|Siri|Samantha/i.test(v.name);
+    opt.textContent = `${v.name} (${v.lang})${isRecommended ? " ★推奨" : ""}`;
+    enSelect.appendChild(opt);
+  });
+  enSelect.value = state.voicePrefs.enVoiceURI || "";
+
+  // 日本語プルダウン構築
+  jaSelect.innerHTML = '<option value="">自動選択（端末の推奨日本語ボイス）</option>';
+  jaList.forEach(v => {
+    const opt = document.createElement("option");
+    opt.value = v.voiceURI;
+    const isRecommended = /Enhanced|Premium|Siri|Otoya/i.test(v.name);
+    opt.textContent = `${v.name} (${v.lang})${isRecommended ? " ★推奨" : ""}`;
+    jaSelect.appendChild(opt);
+  });
+  jaSelect.value = state.voicePrefs.jaVoiceURI || "";
+}
+
+function initVoices() {
+  if (!("speechSynthesis" in window)) return;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices || voices.length === 0) return;
+
+  availableVoices = voices;
+  resolveSelectedVoices();
+  populateVoiceDropdowns();
+}
+
+if ("speechSynthesis" in window) {
+  initVoices();
+  window.speechSynthesis.onvoiceschanged = initVoices;
+  // iOS SafariでgetVoices()が遅れて返ってくるケースへの定期リトライ
+  let voicePollCount = 0;
+  const voicePollTimer = setInterval(() => {
+    voicePollCount++;
+    if (availableVoices.length > 0 || voicePollCount > 15) {
+      clearInterval(voicePollTimer);
+      return;
+    }
+    initVoices();
+  }, 400);
+}
+
+function speakSingle(text, lang = "en-US", rate = 1.0, isManual = false) {
+  if (!text) return;
+  if (!("speechSynthesis" in window)) {
+    if (isManual) showToast("このブラウザは音声読み上げに非対応です");
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = lang;
+    utter.rate = rate;
+    if (lang.startsWith("en") && enVoice) utter.voice = enVoice;
+    if (lang.startsWith("ja") && jaVoice) utter.voice = jaVoice;
+    window.speechSynthesis.speak(utter);
+  } catch (e) {
+    if (isManual) showToast("音声を再生できませんでした");
+  }
+}
+
+function triggerAutoSpeak(text) {
+  if (!state.audioAuto) return;
+  speakSingle(text, "en-US", 1.0, false);
+}
+
+// ==========================================
+// トースト通知（alert代替）
+// ==========================================
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.remove("show");
+  }, 2200);
+}
+
+// ==========================================
+// 範囲・デッキ管理
+// ==========================================
+function getRangeCount() {
+  return Math.max(1, Math.ceil(state.words.length / BLOCK_SIZE));
+}
+
+function getCurrentRangeWords() {
+  const start = state.rangeIndex * BLOCK_SIZE;
+  return state.words.slice(start, start + BLOCK_SIZE);
+}
+
+let queue = [];
+let queuePos = 0;
+let revealed = false;
+let exampleShown = false;
+let completedSession = false;
+
+let quizList = [];
+let quizPos = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+// 聞き流し制御用変数
+let isListening = false;
+let listenSessionToken = 0;
+let listenTimer = null;
+let activeHighlightId = null;
+
+function stopListening(resetHighlight = true) {
+  isListening = false;
+  listenSessionToken++;
+  clearTimeout(listenTimer);
+  listenTimer = null;
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  if (resetHighlight) {
+    activeHighlightId = null;
+  }
+  updateListenPlayerUI();
+}
+
+function buildQueue(autoSpeakFirst = false) {
+  stopListening(true);
+  let list = getCurrentRangeWords().slice();
+  if (state.weakOnly) {
+    list = list.filter(w => state.status[w.id] === "weak");
+  }
+  if (state.shuffle) {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+  }
+  queue = list;
+  queuePos = 0;
+  revealed = false;
+  exampleShown = false;
+  completedSession = false;
+
+  if (autoSpeakFirst && queue.length > 0 && state.mode === "card") {
+    triggerAutoSpeak(queue[0].word);
+  }
+}
+
+function renderRangeTabs() {
+  const tabsEl = document.getElementById("rangeTabs");
+  tabsEl.innerHTML = "";
+  const count = getRangeCount();
+  for (let i = 0; i < count; i++) {
+    const start = i * BLOCK_SIZE + 1;
+    const end = Math.min((i + 1) * BLOCK_SIZE, state.words.length);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "range-tab" + (i === state.rangeIndex ? " active" : "");
+    btn.textContent = state.words.length > 0 ? `${start}〜${end}` : "0語";
+    btn.addEventListener("click", () => {
+      state.rangeIndex = i;
+      if (state.mode === "quiz") state.mode = "card";
+      saveState();
+      buildQueue(true);
+      renderAll();
+    });
+    tabsEl.appendChild(btn);
+  }
+}
+
+function renderStatus() {
+  const round = state.rounds[state.rangeIndex] || 1;
+  document.getElementById("roundInfo").textContent = `第${round}周目`;
+  const rangeWords = getCurrentRangeWords();
+  const knownCount = rangeWords.filter(w => state.status[w.id] === "known").length;
+  const weakCount = rangeWords.filter(w => state.status[w.id] === "weak").length;
+  document.getElementById("progressSummary").textContent =
+    `習得: ${knownCount} / ${rangeWords.length} ｜ 怪しい: ${weakCount}`;
+}
+
+function renderAudioToggle() {
+  const btn = document.getElementById("btnToggleAudio");
+  if (state.audioAuto) {
+    btn.textContent = "🔊 自動音声: ON";
+    btn.classList.add("on");
+    btn.setAttribute("aria-pressed", "true");
+  } else {
+    btn.textContent = "🔇 自動音声: OFF";
+    btn.classList.remove("on");
+    btn.setAttribute("aria-pressed", "false");
+  }
+}
+
+function renderModeControls() {
+  document.getElementById("modeCardBtn").classList.toggle("active", state.mode === "card");
+  document.getElementById("modeQuizBtn").classList.toggle("active", state.mode === "quiz");
+  document.getElementById("modeListenBtn").classList.toggle("active", state.mode === "listen");
+
+  document.getElementById("weakOnlyToggle").checked = state.weakOnly;
+  document.getElementById("shuffleToggle").checked = state.shuffle;
+
+  // 絞り込みバーはカードめくりと聞き流しで共通表示（自動音声ボタンはカードめくりのみ）
+  const showFilter = !completedSession && (state.mode === "card" || state.mode === "listen");
+  document.getElementById("filterStrip").classList.toggle("hidden", !showFilter);
+  document.getElementById("btnToggleAudio").classList.toggle("hidden", state.mode !== "card");
+  document.getElementById("cardCounterTop").classList.toggle("hidden", state.mode !== "card");
+
+  document.getElementById("cardView").classList.toggle("hidden", completedSession || state.mode !== "card");
+  document.getElementById("quizView").classList.toggle("hidden", completedSession || state.mode !== "quiz");
+  document.getElementById("listenView").classList.toggle("hidden", completedSession || state.mode !== "listen");
+  document.getElementById("completeView").classList.toggle("hidden", !completedSession);
+}
+
+// ==========================================
+// 1. カードめくり描画
+// ==========================================
+function renderCard() {
+  if (completedSession || state.mode !== "card") return;
+  if (queue.length === 0) {
+    document.getElementById("cardCounterTop").textContent = "0 / 0";
+    document.getElementById("cardNumber").textContent = "#000";
+    document.getElementById("cardStatusBadge").textContent = "対象なし";
+    document.getElementById("cardStatusBadge").className = "badge badge-none";
+    document.getElementById("cardPos").textContent = "-";
+    document.getElementById("cardWord").textContent = state.weakOnly ? "「怪しい」単語はありません" : "単語がありません";
+    document.getElementById("tapHint").textContent = "右上の「＋ 単語追加」から単語を登録してください";
+    document.getElementById("meaningBox").classList.remove("visible");
+    return;
+  }
+
+  const w = queue[queuePos];
+  const st = state.status[w.id];
+  document.getElementById("cardCounterTop").textContent = `${queuePos + 1} / ${queue.length}`;
+  document.getElementById("cardNumber").textContent = `#${String(w.id).padStart(3, "0")}`;
+
+  const badge = document.getElementById("cardStatusBadge");
+  if (st === "known") {
+    badge.textContent = "覚えた";
+    badge.className = "badge badge-known";
+  } else if (st === "weak") {
+    badge.textContent = "まだ怪しい";
+    badge.className = "badge badge-weak";
+  } else {
+    badge.textContent = "未チェック";
+    badge.className = "badge badge-none";
+  }
+
+  document.getElementById("cardPos").textContent = w.pos || "英単語";
+  document.getElementById("cardWord").textContent = w.word;
+  document.getElementById("cardMeaning").textContent = w.meaning;
+  document.getElementById("exampleEn").textContent = w.exEn || "例文データなし（単語追加から登録できます）";
+  document.getElementById("exampleJa").textContent = w.exJa || "";
+
+  document.getElementById("meaningBox").classList.toggle("visible", revealed);
+  document.getElementById("tapHint").classList.toggle("hidden", revealed);
+  document.getElementById("exampleBox").classList.toggle("visible", revealed && exampleShown);
+  document.getElementById("exampleToggleBtn").textContent = exampleShown ? "例文を隠す" : "例文を見る";
+  document.getElementById("btnReveal").textContent = revealed ? "意味を隠す" : "意味を表示";
+}
+
+// ==========================================
+// 2. 苦手4択仕上げモード
+// ==========================================
+function startQuiz() {
+  stopListening(true);
+  const rangeWords = getCurrentRangeWords();
+  let targets = rangeWords.filter(w => state.status[w.id] === "weak");
+  if (targets.length === 0) {
+    targets = rangeWords.slice();
+  }
+  quizList = targets.slice().sort(() => Math.random() - 0.5);
+  quizPos = 0;
+  quizScore = 0;
+  completedSession = false;
+  state.mode = "quiz";
+  saveState();
+  renderModeControls();
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  if (quizList.length === 0) return;
+  if (quizPos >= quizList.length) {
+    showCompleteView(`4択仕上げ完了！ 正解数: ${quizScore} / ${quizList.length}`);
+    return;
+  }
+
+  quizAnswered = false;
+  const target = quizList[quizPos];
+  document.getElementById("quizCounter").textContent = `4択仕上げ ${quizPos + 1} / ${quizList.length}`;
+  document.getElementById("quizScore").textContent = `正解: ${quizScore}`;
+  document.getElementById("quizPos").textContent = target.pos || "英単語";
+  document.getElementById("quizWord").textContent = target.word;
+  document.getElementById("btnQuizNext").classList.add("hidden");
+
+  triggerAutoSpeak(target.word);
+
+  const fb = document.getElementById("quizFeedback");
+  fb.classList.remove("visible");
+  fb.innerHTML = "";
+
+  const pool = state.words.filter(w => w.id !== target.id && w.meaning !== target.meaning);
+  const distractors = pool.sort(() => Math.random() - 0.5).slice(0, 3);
+  const choices = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+  const optsEl = document.getElementById("quizOptions");
+  optsEl.innerHTML = "";
+  choices.forEach(c => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "quiz-opt";
+    btn.textContent = c.meaning;
+    btn.addEventListener("click", () => handleQuizAnswer(btn, c.id === target.id, target));
+    optsEl.appendChild(btn);
+  });
+}
+
+function handleQuizAnswer(clickedBtn, isCorrect, target) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+
+  const allBtns = document.querySelectorAll(".quiz-opt");
+  allBtns.forEach(b => {
+    b.disabled = true;
+    if (b.textContent === target.meaning) {
+      b.classList.add("correct");
+    }
+  });
+
+  if (isCorrect) {
+    quizScore++;
+    clickedBtn.classList.add("correct");
+    state.status[target.id] = "known";
+  } else {
+    clickedBtn.classList.add("wrong");
+    state.status[target.id] = "weak";
+  }
+  saveState();
+  renderStatus();
+
+  const fb = document.getElementById("quizFeedback");
+  fb.innerHTML = `<div class="example-en">${target.word}：${target.meaning}</div>` +
+    (target.exEn ? `<div class="example-ja">${target.exEn} / ${target.exJa || ""}</div>` : "");
+  fb.classList.add("visible");
+  document.getElementById("btnQuizNext").classList.remove("hidden");
+}
+
+// ==========================================
+// 3. 聞き流しモード（選択項目シーケンシャル再生）
+// ==========================================
+function syncListenSettingsUI() {
+  const opts = state.listenOpts;
+  const map = [
+    ["chkEnWord", "chipEnWord", opts.enWord],
+    ["chkJaMeaning", "chipJaMeaning", opts.jaMeaning],
+    ["chkEnExample", "chipEnExample", opts.enExample],
+    ["chkJaExample", "chipJaExample", opts.jaExample]
+  ];
+  map.forEach(([chkId, chipId, val]) => {
+    const chk = document.getElementById(chkId);
+    const chip = document.getElementById(chipId);
+    chk.checked = !!val;
+    chip.classList.toggle("checked", !!val);
+  });
+
+  document.getElementById("listenGapSelect").value = String(opts.gapMs || 1000);
+  document.getElementById("listenRateSelect").value = String(opts.rate || 1.0);
+}
+
+function updateListenPlayerUI() {
+  const card = document.getElementById("listenDisplayCard");
+  const badge = document.getElementById("listenStateBadge");
+  const btn = document.getElementById("btnListenPlayPause");
+
+  card.classList.toggle("playing", isListening);
+  if (isListening) {
+    badge.textContent = "🔊 聞き流し再生中";
+    badge.classList.add("active");
+    btn.textContent = "⏸ 一時停止";
+    btn.classList.remove("primary");
+    btn.classList.add("danger");
+  } else {
+    badge.textContent = "⏸ 停止中";
+    badge.classList.remove("active");
+    btn.textContent = "▶ 聞き流し開始";
+    btn.classList.remove("danger");
+    btn.classList.add("primary");
+  }
+
+  ["lineEnWord", "lineJaMeaning", "lineEnExample", "lineJaExample"].forEach(id => {
+    document.getElementById(id).classList.toggle("speaking", id === activeHighlightId);
+  });
+}
+
+function renderListenCard() {
+  if (completedSession || state.mode !== "listen") return;
+  syncListenSettingsUI();
+  updateListenPlayerUI();
+
+  if (queue.length === 0) {
+    document.getElementById("listenCountInfo").textContent = "0 / 0";
+    document.getElementById("listenCardNum").textContent = "#000";
+    document.getElementById("listenStatusBadge").textContent = "対象なし";
+    document.getElementById("listenStatusBadge").className = "badge badge-none";
+    document.getElementById("listenCardPos").textContent = "-";
+    document.getElementById("listenCardWord").textContent = state.weakOnly ? "「怪しい」単語はありません" : "単語がありません";
+    document.getElementById("listenCardMeaning").textContent = "-";
+    document.getElementById("listenCardExEn").textContent = "";
+    document.getElementById("listenCardExJa").textContent = "";
+    return;
+  }
+
+  const w = queue[queuePos];
+  const st = state.status[w.id];
+  document.getElementById("listenCountInfo").textContent = `${queuePos + 1} / ${queue.length}`;
+  document.getElementById("listenCardNum").textContent = `#${String(w.id).padStart(3, "0")}`;
+
+  const badge = document.getElementById("listenStatusBadge");
+  if (st === "known") {
+    badge.textContent = "覚えた";
+    badge.className = "badge badge-known";
+  } else if (st === "weak") {
+    badge.textContent = "まだ怪しい";
+    badge.className = "badge badge-weak";
+  } else {
+    badge.textContent = "未チェック";
+    badge.className = "badge badge-none";
+  }
+
+  document.getElementById("listenCardPos").textContent = w.pos || "英単語";
+  document.getElementById("listenCardWord").textContent = w.word;
+  document.getElementById("listenCardMeaning").textContent = w.meaning;
+  document.getElementById("listenCardExEn").textContent = w.exEn || "（例文英語なし）";
+  document.getElementById("listenCardExJa").textContent = w.exJa || "（例文和訳なし）";
+}
+
+function getSelectedSpeechSteps(wordObj) {
+  const opts = state.listenOpts;
+  const steps = [];
+  if (opts.enWord && wordObj.word) {
+    steps.push({ lineId: "lineEnWord", text: wordObj.word, lang: "en-US" });
+  }
+  if (opts.jaMeaning && wordObj.meaning) {
+    steps.push({ lineId: "lineJaMeaning", text: wordObj.meaning, lang: "ja-JP" });
+  }
+  if (opts.enExample && wordObj.exEn) {
+    steps.push({ lineId: "lineEnExample", text: wordObj.exEn, lang: "en-US" });
+  }
+  if (opts.jaExample && wordObj.exJa) {
+    steps.push({ lineId: "lineJaExample", text: wordObj.exJa, lang: "ja-JP" });
+  }
+  return steps;
+}
+
+function startListening() {
+  if (queue.length === 0) {
+    showToast("再生する単語がありません");
+    return;
+  }
+  const opts = state.listenOpts;
+  if (!opts.enWord && !opts.jaMeaning && !opts.enExample && !opts.jaExample) {
+    showToast("読み上げる項目を1つ以上チェックしてください");
+    return;
+  }
+  if (!("speechSynthesis" in window)) {
+    showToast("このブラウザは音声読み上げに非対応です");
+    return;
+  }
+
+  isListening = true;
+  listenSessionToken++;
+  const token = listenSessionToken;
+  updateListenPlayerUI();
+  playCurrentListenCard(token);
+}
+
+function playCurrentListenCard(token) {
+  if (!isListening || token !== listenSessionToken) return;
+  if (queuePos >= queue.length) {
+    stopListening(true);
+    showCompleteView("聞き流しセットの再生が完了しました！");
+    return;
+  }
+
+  renderListenCard();
+  const wordObj = queue[queuePos];
+  const steps = getSelectedSpeechSteps(wordObj);
+
+  // 例文未登録などでそのカードに読む項目が空だった場合はポーズ後に次へ
+  if (steps.length === 0) {
+    activeHighlightId = null;
+    updateListenPlayerUI();
+    listenTimer = setTimeout(() => {
+      if (!isListening || token !== listenSessionToken) return;
+      queuePos++;
+      playCurrentListenCard(token);
+    }, state.listenOpts.gapMs);
+    return;
+  }
+
+  playStepSequence(steps, 0, token);
+}
+
+function playStepSequence(steps, stepIndex, token) {
+  if (!isListening || token !== listenSessionToken) return;
+
+  if (stepIndex >= steps.length) {
+    activeHighlightId = null;
+    updateListenPlayerUI();
+    listenTimer = setTimeout(() => {
+      if (!isListening || token !== listenSessionToken) return;
+      queuePos++;
+      playCurrentListenCard(token);
+    }, state.listenOpts.gapMs);
+    return;
+  }
+
+  const step = steps[stepIndex];
+  activeHighlightId = step.lineId;
+  updateListenPlayerUI();
+
+  try {
+    window.speechSynthesis.cancel();
+  } catch (e) {}
+
+  const utter = new SpeechSynthesisUtterance(step.text);
+  utter.lang = step.lang;
+  utter.rate = Number(state.listenOpts.rate) || 1.0;
+  if (step.lang.startsWith("en") && enVoice) utter.voice = enVoice;
+  if (step.lang.startsWith("ja") && jaVoice) utter.voice = jaVoice;
+
+  let finished = false;
+  // iOS Safariでonendが発火しない・止まる現象へのフォールバックタイマー
+  const estimatedMs = Math.max(1800, Math.min(12000, step.text.length * 160 / utter.rate + 1500));
+  const fallbackTimer = setTimeout(() => {
+    if (!finished) {
+      finished = true;
+      proceedNextStep();
+    }
+  }, estimatedMs);
+
+  function proceedNextStep() {
+    clearTimeout(fallbackTimer);
+    if (!isListening || token !== listenSessionToken) return;
+    const isLastStep = stepIndex + 1 >= steps.length;
+    if (isLastStep) {
+      playStepSequence(steps, stepIndex + 1, token);
+    } else {
+      // 同一カード内の項目間の短いポーズ
+      const innerGap = Math.max(300, Math.round(state.listenOpts.gapMs * 0.65));
+      listenTimer = setTimeout(() => {
+        playStepSequence(steps, stepIndex + 1, token);
+      }, innerGap);
+    }
+  }
+
+  utter.onend = () => {
+    if (!finished) {
+      finished = true;
+      proceedNextStep();
+    }
+  };
+
+  utter.onerror = () => {
+    if (!finished) {
+      finished = true;
+      proceedNextStep();
+    }
+  };
+
+  try {
+    window.speechSynthesis.speak(utter);
+  } catch (e) {
+    clearTimeout(fallbackTimer);
+    stopListening(true);
+    showToast("音声の再生中にエラーが発生しました");
+  }
+}
+
+// ==========================================
+// 完了画面・共通描画
+// ==========================================
+function showCompleteView(customMsg) {
+  stopListening(true);
+  completedSession = true;
+  const rangeWords = getCurrentRangeWords();
+  const knownCount = rangeWords.filter(w => state.status[w.id] === "known").length;
+  const weakCount = rangeWords.filter(w => state.status[w.id] === "weak").length;
+  document.getElementById("completeDetail").textContent =
+    customMsg || `この範囲の習得: ${knownCount} / ${rangeWords.length}語（まだ怪しい: ${weakCount}語）`;
+  renderModeControls();
+}
+
+function markAndAdvance(newStatus) {
+  if (queue.length === 0) return;
+  const w = queue[queuePos];
+  state.status[w.id] = newStatus;
+  saveState();
+  renderStatus();
+
+  revealed = false;
+  exampleShown = false;
+
+  if (queuePos + 1 < queue.length) {
+    queuePos++;
+    renderCard();
+    triggerAutoSpeak(queue[queuePos].word);
+  } else {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    showCompleteView();
+  }
+}
+
+function renderAll() {
+  renderRangeTabs();
+  renderStatus();
+  renderAudioToggle();
+  renderModeControls();
+  if (state.mode === "card") {
+    renderCard();
+  } else if (state.mode === "quiz") {
+    renderQuizQuestion();
+  } else if (state.mode === "listen") {
+    renderListenCard();
+  }
+}
+
+// ==========================================
+// イベントリスナー設定
+// ==========================================
+
+// 音声自動再生ON/OFFトグル（カードめくり用）
+document.getElementById("btnToggleAudio").addEventListener("click", () => {
+  state.audioAuto = !state.audioAuto;
+  saveState();
+  renderAudioToggle();
+  if (state.audioAuto) {
+    showToast("🔊 自動音声をONにしました");
+    if (state.mode === "card" && queue[queuePos] && !completedSession) {
+      speakSingle(queue[queuePos].word, "en-US", 1.0, false);
+    }
+  } else {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    showToast("🔇 自動音声をOFFにしました");
+  }
+});
+
+// 単語単体の手動再生ボタン
+document.getElementById("btnSpeakWord").addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (queue[queuePos]) {
+    speakSingle(queue[queuePos].word, "en-US", 1.0, true);
+  }
+});
+
+// 例文の手動再生ボタン
+document.getElementById("btnSpeakExample").addEventListener("click", (e) => {
+  e.stopPropagation();
+  const w = queue[queuePos];
+  if (w && w.exEn) {
+    speakSingle(w.exEn, "en-US", 1.0, true);
+  } else {
+    showToast("例文が登録されていません");
+  }
+});
+
+// 4択モードの手動再生ボタン
+document.getElementById("btnQuizSpeak").addEventListener("click", () => {
+  if (quizList[quizPos]) {
+    speakSingle(quizList[quizPos].word, "en-US", 1.0, true);
+  }
+});
+
+// カードめくり
+document.getElementById("flashcard").addEventListener("click", () => {
+  if (queue.length === 0) return;
+  revealed = !revealed;
+  if (!revealed) exampleShown = false;
+  renderCard();
+  triggerAutoSpeak(queue[queuePos].word);
+});
+
+document.getElementById("btnReveal").addEventListener("click", () => {
+  if (queue.length === 0) return;
+  revealed = !revealed;
+  if (!revealed) exampleShown = false;
+  renderCard();
+  triggerAutoSpeak(queue[queuePos].word);
+});
+
+document.getElementById("exampleToggleBtn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  exampleShown = !exampleShown;
+  renderCard();
+});
+
+document.getElementById("btnWeak").addEventListener("click", () => markAndAdvance("weak"));
+document.getElementById("btnKnown").addEventListener("click", () => markAndAdvance("known"));
+
+document.getElementById("btnPrev").addEventListener("click", () => {
+  if (queue.length === 0) return;
+  queuePos = (queuePos - 1 + queue.length) % queue.length;
+  revealed = false;
+  exampleShown = false;
+  renderCard();
+  triggerAutoSpeak(queue[queuePos].word);
+});
+
+document.getElementById("btnNext").addEventListener("click", () => {
+  if (queue.length === 0) return;
+  queuePos = (queuePos + 1) % queue.length;
+  revealed = false;
+  exampleShown = false;
+  renderCard();
+  triggerAutoSpeak(queue[queuePos].word);
+});
+
+// 3モード切替ボタン
+document.getElementById("modeCardBtn").addEventListener("click", () => {
+  stopListening(true);
+  state.mode = "card";
+  completedSession = false;
+  saveState();
+  renderAll();
+  if (queue[queuePos]) triggerAutoSpeak(queue[queuePos].word);
+});
+
+document.getElementById("modeQuizBtn").addEventListener("click", () => {
+  startQuiz();
+});
+
+document.getElementById("modeListenBtn").addEventListener("click", () => {
+  stopListening(true);
+  state.mode = "listen";
+  completedSession = false;
+  if (queuePos >= queue.length) queuePos = 0;
+  saveState();
+  renderAll();
+});
+
+// 聞き流し設定チェックボックス＆セレクト
+[
+  ["chkEnWord", "enWord"],
+  ["chkJaMeaning", "jaMeaning"],
+  ["chkEnExample", "enExample"],
+  ["chkJaExample", "jaExample"]
+].forEach(([chkId, key]) => {
+  document.getElementById(chkId).addEventListener("change", (e) => {
+    state.listenOpts[key] = e.target.checked;
+    saveState();
+    syncListenSettingsUI();
+  });
+});
+
+document.getElementById("listenGapSelect").addEventListener("change", (e) => {
+  state.listenOpts.gapMs = parseInt(e.target.value, 10) || 1000;
+  saveState();
+});
+
+document.getElementById("listenRateSelect").addEventListener("change", (e) => {
+  state.listenOpts.rate = parseFloat(e.target.value) || 1.0;
+  saveState();
+});
+
+// 聞き流し再生コントロール
+document.getElementById("btnListenPlayPause").addEventListener("click", () => {
+  if (isListening) {
+    stopListening(true);
+  } else {
+    if (queuePos >= queue.length) queuePos = 0;
+    startListening();
+  }
+});
+
+document.getElementById("btnListenPrev").addEventListener("click", () => {
+  if (queue.length === 0) return;
+  const wasPlaying = isListening;
+  stopListening(true);
+  queuePos = (queuePos - 1 + queue.length) % queue.length;
+  renderListenCard();
+  if (wasPlaying) startListening();
+});
+
+document.getElementById("btnListenNext").addEventListener("click", () => {
+  if (queue.length === 0) return;
+  const wasPlaying = isListening;
+  stopListening(true);
+  queuePos = (queuePos + 1) % queue.length;
+  renderListenCard();
+  if (wasPlaying) startListening();
+});
+
+// 絞り込み・シャッフル
+document.getElementById("weakOnlyToggle").addEventListener("change", (e) => {
+  state.weakOnly = e.target.checked;
+  saveState();
+  buildQueue(true);
+  renderAll();
+});
+
+document.getElementById("shuffleToggle").addEventListener("change", (e) => {
+  state.shuffle = e.target.checked;
+  saveState();
+  buildQueue(true);
+  renderAll();
+});
+
+document.getElementById("btnQuizNext").addEventListener("click", () => {
+  quizPos++;
+  renderQuizQuestion();
+});
+
+document.getElementById("btnFinishWeakQuiz").addEventListener("click", () => {
+  startQuiz();
+});
+
+document.getElementById("btnNextRound").addEventListener("click", () => {
+  const cur = state.rounds[state.rangeIndex] || 1;
+  state.rounds[state.rangeIndex] = cur + 1;
+  state.mode = "card";
+  saveState();
+  buildQueue(true);
+  renderAll();
+  showToast(`第${state.rounds[state.rangeIndex]}周目を開始します`);
+});
+
+document.getElementById("btnRestartSameRound").addEventListener("click", () => {
+  if (state.mode !== "listen") state.mode = "card";
+  saveState();
+  buildQueue(true);
+  renderAll();
+});
+
+// 単語追加モーダル
+const importModal = document.getElementById("importModal");
+document.getElementById("btnOpenImport").addEventListener("click", () => {
+  stopListening(true);
+  importModal.classList.add("open");
+});
+document.getElementById("btnCloseImport").addEventListener("click", () => {
+  importModal.classList.remove("open");
+});
+
+function parseImportedLines(text, startId) {
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const result = [];
+  let nextId = startId;
+
+  for (const line of lines) {
+    const sep = line.includes("\t") ? "\t" : ",";
+    const cols = line.split(sep).map(c => c.trim());
+    if (cols.length < 2) continue;
+
+    let idVal = nextId;
+    let word = "";
+    let meaning = "";
+    let pos = "";
+    let exEn = "";
+    let exJa = "";
+
+    if (/^\d+$/.test(cols[0]) && cols.length >= 3) {
+      idVal = parseInt(cols[0], 10);
+      word = cols[1] || "";
+      meaning = cols[2] || "";
+      pos = cols[3] || "";
+      exEn = cols[4] || "";
+      exJa = cols[5] || "";
+    } else {
+      word = cols[0] || "";
+      meaning = cols[1] || "";
+      pos = cols[2] || "";
+      exEn = cols[3] || "";
+      exJa = cols[4] || "";
+    }
+
+    if (!word || !meaning) continue;
+    result.push({ id: idVal, word, pos, meaning, exEn, exJa });
+    nextId = Math.max(nextId + 1, idVal + 1);
+  }
+  return result;
+}
+
+document.getElementById("btnReplaceWords").addEventListener("click", () => {
+  const parsed = parseImportedLines(document.getElementById("importTextarea").value, 1);
+  if (parsed.length === 0) {
+    showToast("有効な行が見つかりませんでした");
+    return;
+  }
+  state.words = parsed;
+  state.rangeIndex = 0;
+  state.status = {};
+  state.mode = "card";
+  saveState();
+  importModal.classList.remove("open");
+  document.getElementById("importTextarea").value = "";
+  buildQueue(true);
+  renderAll();
+  showToast(`${parsed.length}語で置き換え登録しました`);
+});
+
+document.getElementById("btnAppendWords").addEventListener("click", () => {
+  const maxId = state.words.reduce((m, w) => Math.max(m, w.id || 0), 0);
+  const parsed = parseImportedLines(document.getElementById("importTextarea").value, maxId + 1);
+  if (parsed.length === 0) {
+    showToast("有効な行が見つかりませんでした");
+    return;
+  }
+  state.words = state.words.concat(parsed);
+  state.mode = "card";
+  saveState();
+  importModal.classList.remove("open");
+  document.getElementById("importTextarea").value = "";
+  buildQueue(true);
+  renderAll();
+  showToast(`${parsed.length}語を追加しました`);
+});
+
+// バックアップモーダル
+const backupModal = document.getElementById("backupModal");
+document.getElementById("btnOpenBackup").addEventListener("click", () => {
+  stopListening(true);
+  document.getElementById("backupTextarea").value = JSON.stringify(state);
+  backupModal.classList.add("open");
+});
+document.getElementById("btnCloseBackup").addEventListener("click", () => {
+  backupModal.classList.remove("open");
+});
+document.getElementById("btnCopyBackup").addEventListener("click", () => {
+  const ta = document.getElementById("backupTextarea");
+  ta.select();
+  document.execCommand("copy");
+  showToast("バックアップデータをコピーしました");
+});
+document.getElementById("btnRestoreBackup").addEventListener("click", () => {
+  try {
+    const raw = document.getElementById("backupTextarea").value.trim();
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed.words)) {
+      showToast("データの形式が正しくありません");
+      return;
+    }
+    state = Object.assign(defaultState(), parsed);
+    state.listenOpts = Object.assign(defaultState().listenOpts, parsed.listenOpts || {});
+    state.voicePrefs = Object.assign(defaultState().voicePrefs, parsed.voicePrefs || {});
+    resolveSelectedVoices();
+    populateVoiceDropdowns();
+    saveState();
+    backupModal.classList.remove("open");
+    buildQueue(true);
+    renderAll();
+    showToast("データを復元しました");
+  } catch (e) {
+    showToast("データの読み込みに失敗しました");
+  }
+});
+
+// 音声（ボイス）設定モーダル
+const voiceModal = document.getElementById("voiceModal");
+document.getElementById("btnOpenVoice").addEventListener("click", () => {
+  stopListening(true);
+  initVoices();
+  voiceModal.classList.add("open");
+});
+document.getElementById("btnCloseVoice").addEventListener("click", () => {
+  voiceModal.classList.remove("open");
+});
+document.getElementById("btnRefreshVoices").addEventListener("click", () => {
+  initVoices();
+  showToast(`音声一覧を更新しました（${availableVoices.length}件）`);
+});
+
+document.getElementById("selectEnVoice").addEventListener("change", (e) => {
+  state.voicePrefs.enVoiceURI = e.target.value;
+  resolveSelectedVoices();
+  saveState();
+});
+
+document.getElementById("selectJaVoice").addEventListener("change", (e) => {
+  state.voicePrefs.jaVoiceURI = e.target.value;
+  resolveSelectedVoices();
+  saveState();
+});
+
+document.getElementById("btnTestEnVoice").addEventListener("click", () => {
+  resolveSelectedVoices();
+  speakSingle("Please follow my instructions.", "en-US", Number(state.listenOpts.rate) || 1.0, true);
+});
+
+document.getElementById("btnTestJaVoice").addEventListener("click", () => {
+  resolveSelectedVoices();
+  speakSingle("〜の後に続く、〜に従う", "ja-JP", Number(state.listenOpts.rate) || 1.0, true);
+});
+
+let resetConfirmPending = false;
+document.getElementById("btnResetProgress").addEventListener("click", (e) => {
+  if (!resetConfirmPending) {
+    resetConfirmPending = true;
+    e.target.textContent = "本当にリセットする？（再タップ）";
+    setTimeout(() => {
+      resetConfirmPending = false;
+      e.target.textContent = "進捗だけリセット";
+    }, 3000);
+    return;
+  }
+  resetConfirmPending = false;
+  e.target.textContent = "進捗だけリセット";
+  state.status = {};
+  state.rounds = {};
+  saveState();
+  backupModal.classList.remove("open");
+  buildQueue(false);
+  renderAll();
+  showToast("習得状況と周回数をリセットしました");
+});
+
+// 初期起動
+buildQueue(false);
+renderAll();
+</script>
+</body>
+</html>
