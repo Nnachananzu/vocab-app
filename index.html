@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>高速大量回転 英単語トレーナー（聞き流し・オフライン対応）</title>
-<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=zAfe86nGmkcBmc5KRIACuq1QS1-phd7CdObF4Z7ke56i0k5_89O0-92S4i0DyQUcL6GOwggKvHsWNqemHksFUvMavfd0qD4LavAHAAiXaLJ632wrBrhAqnptDfg-hxttd0ITqMy2C93iKUybPFh7jOV4TEYilVddnhGD77I3B04pMxNV3fvbxy3BtCXp8Oe7ippyozhI4oao6TFlIl1zbDMxt0O5VKIZcrCCwd9CYVbWGE1fc6bKaAqCHktRh1jC0baP9coewKm_YEMIPFiQAFI_ZlVulz9XnohbvYbfXsdmUqEa05yEwB-Vr4tLje4X" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBMFpqQm1OVFF3TVRJd05EVmlZV00xTURBd05qWXhPVFF5WVdaak1ERmxaREE0WldJMk9HTXpNbUV4WXpSaE56WVNDeElIRUlqczViQ05DQmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
+<style>
   :root {
     --bg: #f1f5f9;
     --card-bg: #ffffff;
@@ -74,12 +74,6 @@
   .header-actions {
     display: flex;
     gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  .header-actions button {
-    padding: 7px 10px;
-    font-size: 0.78rem;
   }
 
   button {
@@ -169,39 +163,6 @@
     background: var(--primary);
     border-color: var(--primary);
     color: #fff;
-  }
-
-  /* カスタム範囲バー */
-  .custom-range-bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 8px 10px;
-    margin-bottom: 8px;
-    flex-wrap: wrap;
-  }
-
-  .custom-range-bar input[type="number"] {
-    width: 78px;
-    padding: 6px 8px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--card-bg);
-    color: var(--text);
-    font-family: inherit;
-    font-size: 0.84rem;
-    font-weight: 700;
-    text-align: center;
-    user-select: text;
-  }
-
-  .custom-range-bar button {
-    padding: 6px 12px;
-    font-size: 0.78rem;
-    border-radius: 8px;
   }
 
   .status-bar {
@@ -581,10 +542,6 @@
     border-top: 1px dashed var(--border);
   }
 
-  .listen-params-grid .param-box.full-span {
-    grid-column: 1 / -1;
-  }
-
   .param-box {
     display: flex;
     flex-direction: column;
@@ -793,96 +750,11 @@
     user-select: text;
   }
 
-  .memo-textarea {
-    min-height: 240px;
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
-    font-size: 0.88rem;
-    line-height: 1.6;
-  }
-
   .modal-footer {
     display: flex;
     justify-content: flex-end;
     gap: 8px;
     flex-wrap: wrap;
-  }
-
-  /* 検索モーダル用スタイル */
-  .search-input-wrap {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 10px;
-  }
-
-  .search-input-wrap input {
-    flex: 1;
-    padding: 10px 12px;
-    border-radius: 12px;
-    border: 1.5px solid var(--border);
-    font-family: inherit;
-    font-size: 0.92rem;
-    color: var(--text);
-    background: var(--bg);
-    user-select: text;
-  }
-
-  .search-input-wrap input:focus {
-    outline: none;
-    border-color: var(--primary);
-    background: var(--card-bg);
-  }
-
-  .search-results-list {
-    max-height: 52vh;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-bottom: 12px;
-  }
-
-  .search-result-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    text-align: left;
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    gap: 10px;
-  }
-
-  .search-result-item:hover {
-    border-color: var(--primary);
-    background: var(--primary-soft);
-  }
-
-  .search-item-main {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .search-item-top {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 2px;
-  }
-
-  .search-item-word {
-    font-weight: 800;
-    font-size: 0.98rem;
-    color: var(--text);
-  }
-
-  .search-item-meaning {
-    font-size: 0.82rem;
-    color: var(--muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   /* 音声設定モーダル用スタイル */
@@ -932,17 +804,6 @@
     line-height: 1.5;
   }
 
-  .voice-warn-box {
-    background: var(--amber-bg);
-    border: 1px solid #fde68a;
-    border-radius: 12px;
-    padding: 10px 12px;
-    font-size: 0.76rem;
-    color: #78350f;
-    margin-bottom: 12px;
-    line-height: 1.5;
-  }
-
   /* トースト通知 */
   .toast {
     position: fixed;
@@ -981,25 +842,15 @@
       <p>200語×5日（1,000語）高速回転・聞き流しトレーナー</p>
     </div>
     <div class="header-actions">
-      <button type="button" id="btnOpenSearch">🔍 検索</button>
-      <button type="button" id="btnOpenMemo">📝 メモ</button>
       <button type="button" id="btnOpenVoice">🎙 音声設定</button>
       <button type="button" id="btnOpenImport">＋ 単語追加</button>
       <button type="button" id="btnOpenBackup">データ管理</button>
     </div>
   </header>
 
-  <!-- 範囲（200語単位＆任意番号指定）＆周回進捗 -->
+  <!-- 範囲（200語単位）＆周回進捗 -->
   <section class="panel">
     <div class="range-tabs" id="rangeTabs"></div>
-    <div class="custom-range-bar" id="customRangeBar">
-      <span style="font-size:0.76rem; font-weight:800; color:var(--muted);">範囲指定:</span>
-      <input type="number" id="customStartInput" min="1" placeholder="開始">
-      <span style="font-size:0.8rem; color:var(--muted);">〜</span>
-      <input type="number" id="customEndInput" min="1" placeholder="終了">
-      <button type="button" class="primary" id="btnApplyCustomRange">適用</button>
-      <button type="button" id="btnClearCustomRange" class="hidden">解除</button>
-    </div>
     <div class="status-bar">
       <span class="status-pill" id="roundInfo">第1周目</span>
       <span id="progressSummary">習得: 0 / 0 ｜ 怪しい: 0</span>
@@ -1143,33 +994,21 @@
 
       <div class="listen-params-grid">
         <div class="param-box">
-          <label for="listenEnRateSelect">🇺🇸 英語スピード</label>
-          <select id="listenEnRateSelect">
-            <option value="0.8">0.8x（ゆっくり）</option>
-            <option value="1.0" selected>1.0x（標準）</option>
-            <option value="1.2">1.2x（やや速い）</option>
-            <option value="1.5">1.5x（高速回転）</option>
-            <option value="1.8">1.8x（超高速）</option>
-          </select>
-        </div>
-        <div class="param-box">
-          <label for="listenJaRateSelect">🇯🇵 日本語スピード</label>
-          <select id="listenJaRateSelect">
-            <option value="0.8">0.8x（ゆっくり）</option>
-            <option value="1.0" selected>1.0x（標準）</option>
-            <option value="1.2">1.2x（やや速い）</option>
-            <option value="1.5">1.5x（高速回転）</option>
-            <option value="1.8">1.8x（超高速）</option>
-            <option value="2.0">2.0x（倍速）</option>
-          </select>
-        </div>
-        <div class="param-box full-span">
           <label for="listenGapSelect">間のポーズ（間隔）</label>
           <select id="listenGapSelect">
             <option value="500">0.5秒（超高速）</option>
             <option value="1000" selected>1.0秒（標準・テンポ良）</option>
             <option value="1500">1.5秒（思い出す間あり）</option>
             <option value="2000">2.0秒（じっくり）</option>
+          </select>
+        </div>
+        <div class="param-box">
+          <label for="listenRateSelect">読み上げスピード</label>
+          <select id="listenRateSelect">
+            <option value="0.8">0.8x（ゆっくり）</option>
+            <option value="1.0" selected>1.0x（標準）</option>
+            <option value="1.2">1.2x（やや速い）</option>
+            <option value="1.5">1.5x（高速回転）</option>
           </select>
         </div>
       </div>
@@ -1228,39 +1067,6 @@
   </div>
 </div>
 
-<!-- 単語検索モーダル -->
-<div class="modal-backdrop" id="searchModal">
-  <div class="modal">
-    <h3>🔍 単語・意味・番号を検索</h3>
-    <p>英単語・日本語訳・番号（例: <code>follow</code> / <code>従う</code> / <code>125</code>）で検索し、タップすると該当カードへ直接ジャンプします。</p>
-    <div class="search-input-wrap">
-      <input type="search" id="searchInput" placeholder="検索ワードを入力...">
-      <button type="button" id="btnClearSearch">クリア</button>
-    </div>
-    <div id="searchResultCount" style="font-size:0.75rem; font-weight:700; color:var(--muted); margin-bottom:6px;"></div>
-    <div class="search-results-list" id="searchResultsList"></div>
-    <div class="modal-footer">
-      <button type="button" class="primary" id="btnCloseSearch">閉じる</button>
-    </div>
-  </div>
-</div>
-
-<!-- メモ帳（README）モーダル -->
-<div class="modal-backdrop" id="memoModal">
-  <div class="modal">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-      <h3 style="margin:0;">📝 学習メモ帳（README・自動保存）</h3>
-      <span id="memoSaveIndicator" style="font-size:0.74rem; font-weight:700; color:var(--success);">自動保存済み</span>
-    </div>
-    <p>学習計画・覚えにくい単語のコツ・自作単語リストの控えなどを自由に書き込めます。入力内容は自動保存され、データ管理のバックアップにも含まれます。</p>
-    <textarea id="memoTextarea" class="memo-textarea" placeholder="例：&#10;・1〜200：月曜・木曜に3周&#10;・201〜400：火曜・金曜に3周&#10;・接頭辞 con- は「一緒に」のイメージ"></textarea>
-    <div class="modal-footer">
-      <button type="button" id="btnCopyMemo">メモをコピー</button>
-      <button type="button" class="primary" id="btnCloseMemo">閉じる</button>
-    </div>
-  </div>
-</div>
-
 <!-- 単語追加モーダル -->
 <div class="modal-backdrop" id="importModal">
   <div class="modal">
@@ -1279,7 +1085,7 @@
 <div class="modal-backdrop" id="backupModal">
   <div class="modal">
     <h3>学習データ・単語データのバックアップ</h3>
-    <p>下のテキストをコピーしてメモ帳などに保存しておくと、いつでも登録単語・周回進捗・メモ内容を復元できます。</p>
+    <p>下のテキストをコピーしてメモ帳などに保存しておくと、いつでも登録単語や周回進捗を復元できます。</p>
     <textarea id="backupTextarea"></textarea>
     <div class="modal-footer">
       <button type="button" id="btnResetProgress" style="color:var(--danger); border-color:#fca5a5;">進捗だけリセット</button>
@@ -1316,15 +1122,9 @@
       </div>
     </div>
 
-    <div class="voice-warn-box">
-      <strong>⚠️ iPhone Safariでの音声選択・Siri音声についての注意：</strong><br>
-      iOSの仕様により、一覧に「Siri」と表示される音声はWebブラウザ（Safari）からの呼び出しがOS側で制限されており、選択しても標準音声（Samantha や Kyoko など）に自動で切り替わります。<br>
-      声質を確実に変えたい場合は、<strong>「Daniel (en-GB)」「Karen (en-AU)」「Moira (en-IE)」「Samantha (en-US)」</strong>や、設定アプリからダウンロードした<strong>「拡張（Enhanced）」</strong>ボイスをお選びください。
-    </div>
-
     <div class="voice-guide-box">
       <strong>💡 iPhoneでより自然な声を追加する方法：</strong><br>
-      iPhoneの<strong>「設定」＞「アクセシビリティ」＞「読み上げコンテンツ」＞「声」</strong>から、英語や日本語の「拡張（Enhanced）」ボイスをダウンロードすると、このプルダウンから選べるようになります。
+      iPhoneの<strong>「設定」＞「アクセシビリティ」＞「読み上げコンテンツ」＞「声」＞「日本語」</strong>から、「Kyoko（拡張）」や「Otoya（拡張）」「Siri」をダウンロードすると、このプルダウンから選べるようになります。
     </div>
 
     <div class="modal-footer">
@@ -1338,7 +1138,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY = "vocab_rotator_offline_v5";
+const STORAGE_KEY = "vocab_rotator_offline_v4";
 const BLOCK_SIZE = 200;
 
 const SAMPLE_WORDS = [
@@ -1360,14 +1160,12 @@ function defaultState() {
   return {
     words: SAMPLE_WORDS.slice(),
     rangeIndex: 0,
-    customRange: null, // { start: number, end: number } | null
-    rounds: {},        // rangeKey -> round number (1-based)
-    status: {},        // wordId -> "known" | "weak"
-    memo: "",          // メモ帳（README）
+    rounds: {},       // rangeIndex -> round number (1-based)
+    status: {},       // wordId -> "known" | "weak"
     weakOnly: false,
     shuffle: false,
-    mode: "card",      // "card" | "quiz" | "listen"
-    audioAuto: true,   // カードめくり時の自動音声ON/OFF
+    mode: "card",     // "card" | "quiz" | "listen"
+    audioAuto: true,  // カードめくり時の自動音声ON/OFF
     voicePrefs: {
       enVoiceURI: "",
       jaVoiceURI: ""
@@ -1378,27 +1176,19 @@ function defaultState() {
       enExample: false,
       jaExample: false,
       gapMs: 1000,
-      enRate: 1.0,
-      jaRate: 1.0
+      rate: 1.0
     }
   };
 }
 
 function loadState() {
   try {
-    // 旧バージョン(v4)からの自動マイグレーションにも対応
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("vocab_rotator_offline_v4");
+    const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultState();
     const parsed = JSON.parse(raw);
     const merged = Object.assign(defaultState(), parsed);
     merged.listenOpts = Object.assign(defaultState().listenOpts, parsed.listenOpts || {});
-    // 旧rateからの移行
-    if (parsed.listenOpts && typeof parsed.listenOpts.rate === "number") {
-      if (typeof parsed.listenOpts.enRate !== "number") merged.listenOpts.enRate = parsed.listenOpts.rate;
-      if (typeof parsed.listenOpts.jaRate !== "number") merged.listenOpts.jaRate = parsed.listenOpts.rate;
-    }
     merged.voicePrefs = Object.assign(defaultState().voicePrefs, parsed.voicePrefs || {});
-    if (typeof merged.memo !== "string") merged.memo = "";
     return merged;
   } catch (e) {
     return defaultState();
@@ -1414,8 +1204,7 @@ function saveState() {
 }
 
 // ==========================================
-// オフライン音声読み上げエンジン
-// （iPhone Safari対応：選択ボイスのlangをutter.langへ自動同期）
+// オフライン音声読み上げエンジン（ボイス選択・iOS Safari非同期ロード対応）
 // ==========================================
 let availableVoices = [];
 let enVoice = null;
@@ -1437,10 +1226,10 @@ function resolveSelectedVoices() {
   }
   if (!enVoice) {
     enVoice =
-      availableVoices.find(v => v.lang === "en-US" && /Enhanced|Premium|Samantha/i.test(v.name)) ||
+      availableVoices.find(v => v.lang === "en-US" && /Enhanced|Premium|Siri|Samantha/i.test(v.name)) ||
       availableVoices.find(v => v.lang === "en-US" && v.localService) ||
       availableVoices.find(v => v.lang === "en-US") ||
-      availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) ||
+      availableVoices.find(v => v.lang && v.lang.startsWith("en")) ||
       null;
   }
 
@@ -1453,10 +1242,10 @@ function resolveSelectedVoices() {
   }
   if (!jaVoice) {
     jaVoice =
-      availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith("ja") && /Enhanced|Premium|Otoya|Kyoko/i.test(v.name)) ||
+      availableVoices.find(v => v.lang && v.lang.startsWith("ja") && /Enhanced|Premium|Siri|Otoya|Kyoko/i.test(v.name)) ||
       availableVoices.find(v => v.lang === "ja-JP" && v.localService) ||
       availableVoices.find(v => v.lang === "ja-JP") ||
-      availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith("ja")) ||
+      availableVoices.find(v => v.lang && v.lang.startsWith("ja")) ||
       null;
   }
 }
@@ -1474,9 +1263,8 @@ function populateVoiceDropdowns() {
   enList.forEach(v => {
     const opt = document.createElement("option");
     opt.value = v.voiceURI;
-    const isSiri = /Siri/i.test(v.name);
-    const isRecommended = !isSiri && /Enhanced|Premium|Samantha|Daniel|Karen|Moira/i.test(v.name);
-    opt.textContent = `${v.name} (${v.lang})${isRecommended ? " ★推奨" : ""}${isSiri ? " ※Safari制限あり" : ""}`;
+    const isRecommended = /Enhanced|Premium|Siri|Samantha/i.test(v.name);
+    opt.textContent = `${v.name} (${v.lang})${isRecommended ? " ★推奨" : ""}`;
     enSelect.appendChild(opt);
   });
   enSelect.value = state.voicePrefs.enVoiceURI || "";
@@ -1486,9 +1274,8 @@ function populateVoiceDropdowns() {
   jaList.forEach(v => {
     const opt = document.createElement("option");
     opt.value = v.voiceURI;
-    const isSiri = /Siri/i.test(v.name);
-    const isRecommended = !isSiri && /Enhanced|Premium|Otoya|Kyoko/i.test(v.name);
-    opt.textContent = `${v.name} (${v.lang})${isRecommended ? " ★推奨" : ""}${isSiri ? " ※Safari制限あり" : ""}`;
+    const isRecommended = /Enhanced|Premium|Siri|Otoya/i.test(v.name);
+    opt.textContent = `${v.name} (${v.lang})${isRecommended ? " ★推奨" : ""}`;
     jaSelect.appendChild(opt);
   });
   jaSelect.value = state.voicePrefs.jaVoiceURI || "";
@@ -1507,6 +1294,7 @@ function initVoices() {
 if ("speechSynthesis" in window) {
   initVoices();
   window.speechSynthesis.onvoiceschanged = initVoices;
+  // iOS SafariでgetVoices()が遅れて返ってくるケースへの定期リトライ
   let voicePollCount = 0;
   const voicePollTimer = setInterval(() => {
     voicePollCount++;
@@ -1518,33 +1306,6 @@ if ("speechSynthesis" in window) {
   }, 400);
 }
 
-// 選択されたボイスと言語（en-GB等のロケール含む）をutteranceへ正確に割り当てる共通ヘルパー
-function configureUtterance(utter, defaultLang, rate) {
-  const isEn = defaultLang.toLowerCase().startsWith("en");
-  const isJa = defaultLang.toLowerCase().startsWith("ja");
-
-  if (isEn) {
-    if (enVoice) {
-      utter.voice = enVoice;
-      // iPhone Safariでen-GB等のボイスがen-USに上書きされてデフォルトへ戻るのを防ぐため同期
-      utter.lang = enVoice.lang || defaultLang;
-    } else {
-      utter.lang = defaultLang;
-    }
-  } else if (isJa) {
-    if (jaVoice) {
-      utter.voice = jaVoice;
-      utter.lang = jaVoice.lang || defaultLang;
-    } else {
-      utter.lang = defaultLang;
-    }
-  } else {
-    utter.lang = defaultLang;
-  }
-
-  utter.rate = rate;
-}
-
 function speakSingle(text, lang = "en-US", rate = 1.0, isManual = false) {
   if (!text) return;
   if (!("speechSynthesis" in window)) {
@@ -1554,7 +1315,10 @@ function speakSingle(text, lang = "en-US", rate = 1.0, isManual = false) {
   try {
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
-    configureUtterance(utter, lang, rate);
+    utter.lang = lang;
+    utter.rate = rate;
+    if (lang.startsWith("en") && enVoice) utter.voice = enVoice;
+    if (lang.startsWith("ja") && jaVoice) utter.voice = jaVoice;
     window.speechSynthesis.speak(utter);
   } catch (e) {
     if (isManual) showToast("音声を再生できませんでした");
@@ -1563,12 +1327,11 @@ function speakSingle(text, lang = "en-US", rate = 1.0, isManual = false) {
 
 function triggerAutoSpeak(text) {
   if (!state.audioAuto) return;
-  const enRate = Number(state.listenOpts.enRate) || 1.0;
-  speakSingle(text, "en-US", enRate, false);
+  speakSingle(text, "en-US", 1.0, false);
 }
 
 // ==========================================
-// トースト通知
+// トースト通知（alert代替）
 // ==========================================
 let toastTimer = null;
 function showToast(msg) {
@@ -1582,29 +1345,13 @@ function showToast(msg) {
 }
 
 // ==========================================
-// 範囲・デッキ管理（200語タブ ＋ カスタム範囲対応）
+// 範囲・デッキ管理
 // ==========================================
 function getRangeCount() {
   return Math.max(1, Math.ceil(state.words.length / BLOCK_SIZE));
 }
 
-function getActiveRangeKey() {
-  if (state.customRange && typeof state.customRange.start === "number" && typeof state.customRange.end === "number") {
-    return `custom_${state.customRange.start}_${state.customRange.end}`;
-  }
-  return String(state.rangeIndex);
-}
-
 function getCurrentRangeWords() {
-  if (state.customRange && typeof state.customRange.start === "number" && typeof state.customRange.end === "number") {
-    const minNum = Math.min(state.customRange.start, state.customRange.end);
-    const maxNum = Math.max(state.customRange.start, state.customRange.end);
-    // 単語番号(w.id)または1始まりの連番位置で抽出
-    return state.words.filter((w, idx) => {
-      const num = typeof w.id === "number" ? w.id : idx + 1;
-      return num >= minNum && num <= maxNum;
-    });
-  }
   const start = state.rangeIndex * BLOCK_SIZE;
   return state.words.slice(start, start + BLOCK_SIZE);
 }
@@ -1640,13 +1387,13 @@ function stopListening(resetHighlight = true) {
   updateListenPlayerUI();
 }
 
-function buildQueue(autoSpeakFirst = false, targetWordId = null) {
+function buildQueue(autoSpeakFirst = false) {
   stopListening(true);
   let list = getCurrentRangeWords().slice();
-  if (state.weakOnly && targetWordId === null) {
+  if (state.weakOnly) {
     list = list.filter(w => state.status[w.id] === "weak");
   }
-  if (state.shuffle && targetWordId === null) {
+  if (state.shuffle) {
     for (let i = list.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [list[i], list[j]] = [list[j], list[i]];
@@ -1654,20 +1401,12 @@ function buildQueue(autoSpeakFirst = false, targetWordId = null) {
   }
   queue = list;
   queuePos = 0;
-
-  if (targetWordId !== null) {
-    const foundIdx = queue.findIndex(w => w.id === targetWordId);
-    if (foundIdx >= 0) {
-      queuePos = foundIdx;
-    }
-  }
-
   revealed = false;
   exampleShown = false;
   completedSession = false;
 
   if (autoSpeakFirst && queue.length > 0 && state.mode === "card") {
-    triggerAutoSpeak(queue[queuePos].word);
+    triggerAutoSpeak(queue[0].word);
   }
 }
 
@@ -1675,17 +1414,14 @@ function renderRangeTabs() {
   const tabsEl = document.getElementById("rangeTabs");
   tabsEl.innerHTML = "";
   const count = getRangeCount();
-  const isCustom = !!state.customRange;
-
   for (let i = 0; i < count; i++) {
     const start = i * BLOCK_SIZE + 1;
     const end = Math.min((i + 1) * BLOCK_SIZE, state.words.length);
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "range-tab" + (!isCustom && i === state.rangeIndex ? " active" : "");
+    btn.className = "range-tab" + (i === state.rangeIndex ? " active" : "");
     btn.textContent = state.words.length > 0 ? `${start}〜${end}` : "0語";
     btn.addEventListener("click", () => {
-      state.customRange = null;
       state.rangeIndex = i;
       if (state.mode === "quiz") state.mode = "card";
       saveState();
@@ -1694,28 +1430,11 @@ function renderRangeTabs() {
     });
     tabsEl.appendChild(btn);
   }
-
-  // カスタム範囲入力欄の同期
-  const startInp = document.getElementById("customStartInput");
-  const endInp = document.getElementById("customEndInput");
-  const clearBtn = document.getElementById("btnClearCustomRange");
-  if (isCustom) {
-    startInp.value = state.customRange.start;
-    endInp.value = state.customRange.end;
-    clearBtn.classList.remove("hidden");
-  } else {
-    clearBtn.classList.add("hidden");
-  }
 }
 
 function renderStatus() {
-  const rangeKey = getActiveRangeKey();
-  const round = state.rounds[rangeKey] || 1;
-  const labelPrefix = state.customRange
-    ? `[${state.customRange.start}〜${state.customRange.end}] `
-    : "";
-  document.getElementById("roundInfo").textContent = `${labelPrefix}第${round}周目`;
-
+  const round = state.rounds[state.rangeIndex] || 1;
+  document.getElementById("roundInfo").textContent = `第${round}周目`;
   const rangeWords = getCurrentRangeWords();
   const knownCount = rangeWords.filter(w => state.status[w.id] === "known").length;
   const weakCount = rangeWords.filter(w => state.status[w.id] === "weak").length;
@@ -1744,6 +1463,7 @@ function renderModeControls() {
   document.getElementById("weakOnlyToggle").checked = state.weakOnly;
   document.getElementById("shuffleToggle").checked = state.shuffle;
 
+  // 絞り込みバーはカードめくりと聞き流しで共通表示（自動音声ボタンはカードめくりのみ）
   const showFilter = !completedSession && (state.mode === "card" || state.mode === "listen");
   document.getElementById("filterStrip").classList.toggle("hidden", !showFilter);
   document.getElementById("btnToggleAudio").classList.toggle("hidden", state.mode !== "card");
@@ -1766,12 +1486,8 @@ function renderCard() {
     document.getElementById("cardStatusBadge").textContent = "対象なし";
     document.getElementById("cardStatusBadge").className = "badge badge-none";
     document.getElementById("cardPos").textContent = "-";
-    document.getElementById("cardWord").textContent = state.weakOnly
-      ? "「怪しい」単語はありません"
-      : (state.customRange ? "指定範囲に単語がありません" : "単語がありません");
-    document.getElementById("tapHint").textContent = state.customRange
-      ? "開始〜終了番号を見直すか、「解除」を押してください"
-      : "右上の「＋ 単語追加」から単語を登録してください";
+    document.getElementById("cardWord").textContent = state.weakOnly ? "「怪しい」単語はありません" : "単語がありません";
+    document.getElementById("tapHint").textContent = "右上の「＋ 単語追加」から単語を登録してください";
     document.getElementById("meaningBox").classList.remove("visible");
     return;
   }
@@ -1894,7 +1610,7 @@ function handleQuizAnswer(clickedBtn, isCorrect, target) {
 }
 
 // ==========================================
-// 3. 聞き流しモード（英語・日本語独立スピード対応）
+// 3. 聞き流しモード（選択項目シーケンシャル再生）
 // ==========================================
 function syncListenSettingsUI() {
   const opts = state.listenOpts;
@@ -1912,8 +1628,7 @@ function syncListenSettingsUI() {
   });
 
   document.getElementById("listenGapSelect").value = String(opts.gapMs || 1000);
-  document.getElementById("listenEnRateSelect").value = String(opts.enRate || 1.0);
-  document.getElementById("listenJaRateSelect").value = String(opts.jaRate || 1.0);
+  document.getElementById("listenRateSelect").value = String(opts.rate || 1.0);
 }
 
 function updateListenPlayerUI() {
@@ -1952,9 +1667,7 @@ function renderListenCard() {
     document.getElementById("listenStatusBadge").textContent = "対象なし";
     document.getElementById("listenStatusBadge").className = "badge badge-none";
     document.getElementById("listenCardPos").textContent = "-";
-    document.getElementById("listenCardWord").textContent = state.weakOnly
-      ? "「怪しい」単語はありません"
-      : (state.customRange ? "指定範囲に単語がありません" : "単語がありません");
+    document.getElementById("listenCardWord").textContent = state.weakOnly ? "「怪しい」単語はありません" : "単語がありません";
     document.getElementById("listenCardMeaning").textContent = "-";
     document.getElementById("listenCardExEn").textContent = "";
     document.getElementById("listenCardExJa").textContent = "";
@@ -1989,16 +1702,16 @@ function getSelectedSpeechSteps(wordObj) {
   const opts = state.listenOpts;
   const steps = [];
   if (opts.enWord && wordObj.word) {
-    steps.push({ lineId: "lineEnWord", text: wordObj.word, lang: "en-US", isJa: false });
+    steps.push({ lineId: "lineEnWord", text: wordObj.word, lang: "en-US" });
   }
   if (opts.jaMeaning && wordObj.meaning) {
-    steps.push({ lineId: "lineJaMeaning", text: wordObj.meaning, lang: "ja-JP", isJa: true });
+    steps.push({ lineId: "lineJaMeaning", text: wordObj.meaning, lang: "ja-JP" });
   }
   if (opts.enExample && wordObj.exEn) {
-    steps.push({ lineId: "lineEnExample", text: wordObj.exEn, lang: "en-US", isJa: false });
+    steps.push({ lineId: "lineEnExample", text: wordObj.exEn, lang: "en-US" });
   }
   if (opts.jaExample && wordObj.exJa) {
-    steps.push({ lineId: "lineJaExample", text: wordObj.exJa, lang: "ja-JP", isJa: true });
+    steps.push({ lineId: "lineJaExample", text: wordObj.exJa, lang: "ja-JP" });
   }
   return steps;
 }
@@ -2037,6 +1750,7 @@ function playCurrentListenCard(token) {
   const wordObj = queue[queuePos];
   const steps = getSelectedSpeechSteps(wordObj);
 
+  // 例文未登録などでそのカードに読む項目が空だった場合はポーズ後に次へ
   if (steps.length === 0) {
     activeHighlightId = null;
     updateListenPlayerUI();
@@ -2074,12 +1788,13 @@ function playStepSequence(steps, stepIndex, token) {
   } catch (e) {}
 
   const utter = new SpeechSynthesisUtterance(step.text);
-  const targetRate = step.isJa
-    ? (Number(state.listenOpts.jaRate) || 1.0)
-    : (Number(state.listenOpts.enRate) || 1.0);
-  configureUtterance(utter, step.lang, targetRate);
+  utter.lang = step.lang;
+  utter.rate = Number(state.listenOpts.rate) || 1.0;
+  if (step.lang.startsWith("en") && enVoice) utter.voice = enVoice;
+  if (step.lang.startsWith("ja") && jaVoice) utter.voice = jaVoice;
 
   let finished = false;
+  // iOS Safariでonendが発火しない・止まる現象へのフォールバックタイマー
   const estimatedMs = Math.max(1800, Math.min(12000, step.text.length * 160 / utter.rate + 1500));
   const fallbackTimer = setTimeout(() => {
     if (!finished) {
@@ -2095,6 +1810,7 @@ function playStepSequence(steps, stepIndex, token) {
     if (isLastStep) {
       playStepSequence(steps, stepIndex + 1, token);
     } else {
+      // 同一カード内の項目間の短いポーズ
       const innerGap = Math.max(300, Math.round(state.listenOpts.gapMs * 0.65));
       listenTimer = setTimeout(() => {
         playStepSequence(steps, stepIndex + 1, token);
@@ -2174,198 +1890,7 @@ function renderAll() {
 }
 
 // ==========================================
-// カスタム範囲指定（開始〜終了番号）
-// ==========================================
-document.getElementById("btnApplyCustomRange").addEventListener("click", () => {
-  const s = parseInt(document.getElementById("customStartInput").value, 10);
-  const e = parseInt(document.getElementById("customEndInput").value, 10);
-  if (isNaN(s) || isNaN(e) || s < 1 || e < 1) {
-    showToast("1以上の開始番号と終了番号を入力してください");
-    return;
-  }
-  const start = Math.min(s, e);
-  const end = Math.max(s, e);
-  state.customRange = { start, end };
-  if (state.mode === "quiz") state.mode = "card";
-  saveState();
-  buildQueue(true);
-  renderAll();
-  showToast(`#${start}〜#${end} の範囲を適用しました（${queue.length}語）`);
-});
-
-document.getElementById("btnClearCustomRange").addEventListener("click", () => {
-  state.customRange = null;
-  document.getElementById("customStartInput").value = "";
-  document.getElementById("customEndInput").value = "";
-  saveState();
-  buildQueue(true);
-  renderAll();
-  showToast("カスタム範囲を解除しました");
-});
-
-// ==========================================
-// 検索ジャンプ機能
-// ==========================================
-const searchModal = document.getElementById("searchModal");
-const searchInput = document.getElementById("searchInput");
-const searchResultsList = document.getElementById("searchResultsList");
-const searchResultCount = document.getElementById("searchResultCount");
-
-function renderSearchResults(queryText) {
-  const q = (queryText || "").trim().toLowerCase();
-  searchResultsList.innerHTML = "";
-
-  if (!q) {
-    searchResultCount.textContent = `全 ${state.words.length} 語から検索できます`;
-    return;
-  }
-
-  const numQuery = q.replace(/^#/, "");
-  const isNumSearch = /^\d+$/.test(numQuery);
-
-  const hits = state.words.filter((w, idx) => {
-    const idStr = String(w.id ?? idx + 1);
-    if (isNumSearch && idStr.includes(numQuery)) return true;
-    if (w.word && w.word.toLowerCase().includes(q)) return true;
-    if (w.meaning && w.meaning.toLowerCase().includes(q)) return true;
-    return false;
-  });
-
-  searchResultCount.textContent = `ヒット件数: ${hits.length}件${hits.length > 80 ? "（上位80件を表示）" : ""}`;
-
-  if (hits.length === 0) {
-    const empty = document.createElement("div");
-    empty.style.cssText = "text-align:center; padding:18px; color:var(--muted); font-size:0.84rem;";
-    empty.textContent = "一致する単語が見つかりませんでした";
-    searchResultsList.appendChild(empty);
-    return;
-  }
-
-  hits.slice(0, 80).forEach(w => {
-    const item = document.createElement("button");
-    item.type = "button";
-    item.className = "search-result-item";
-
-    const st = state.status[w.id];
-    const badgeClass = st === "known" ? "badge-known" : (st === "weak" ? "badge-weak" : "badge-none");
-    const badgeLabel = st === "known" ? "覚えた" : (st === "weak" ? "怪しい" : "未");
-
-    item.innerHTML = `
-      <div class="search-item-main">
-        <div class="search-item-top">
-          <span class="word-num">#${String(w.id).padStart(3, "0")}</span>
-          <span class="search-item-word">${escapeHtml(w.word)}</span>
-          <span class="badge ${badgeClass}">${badgeLabel}</span>
-        </div>
-        <div class="search-item-meaning">${escapeHtml(w.meaning)}</div>
-      </div>
-      <span style="color:var(--primary); font-size:0.8rem; font-weight:800; flex-shrink:0;">開く →</span>
-    `;
-
-    item.addEventListener("click", () => {
-      jumpToWord(w);
-    });
-    searchResultsList.appendChild(item);
-  });
-}
-
-function escapeHtml(str) {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function jumpToWord(targetWord) {
-  const idxInAll = state.words.findIndex(w => w.id === targetWord.id);
-  if (idxInAll < 0) return;
-
-  // カスタム範囲外であれば200語タブの該当ブロックへ切り替え
-  const inCurrentCustom = state.customRange &&
-    getCurrentRangeWords().some(w => w.id === targetWord.id);
-
-  if (!inCurrentCustom) {
-    state.customRange = null;
-    state.rangeIndex = Math.floor(idxInAll / BLOCK_SIZE);
-  }
-
-  // 絞り込み・シャッフルで対象が隠れないよう標準表示にして確実に対象カードを開く
-  state.weakOnly = false;
-  state.shuffle = false;
-  if (state.mode === "quiz") state.mode = "card";
-  saveState();
-
-  buildQueue(false, targetWord.id);
-  revealed = true; // ジャンプ直後に意味も確認できるよう表示状態にする
-  searchModal.classList.remove("open");
-  renderAll();
-  triggerAutoSpeak(targetWord.word);
-  showToast(`#${String(targetWord.id).padStart(3, "0")} ${targetWord.word} に移動しました`);
-}
-
-document.getElementById("btnOpenSearch").addEventListener("click", () => {
-  stopListening(true);
-  searchModal.classList.add("open");
-  renderSearchResults(searchInput.value);
-  setTimeout(() => searchInput.focus(), 50);
-});
-
-document.getElementById("btnCloseSearch").addEventListener("click", () => {
-  searchModal.classList.remove("open");
-});
-
-document.getElementById("btnClearSearch").addEventListener("click", () => {
-  searchInput.value = "";
-  renderSearchResults("");
-  searchInput.focus();
-});
-
-searchInput.addEventListener("input", (e) => {
-  renderSearchResults(e.target.value);
-});
-
-// ==========================================
-// メモ帳（README）モーダル・自動保存
-// ==========================================
-const memoModal = document.getElementById("memoModal");
-const memoTextarea = document.getElementById("memoTextarea");
-const memoSaveIndicator = document.getElementById("memoSaveIndicator");
-let memoSaveTimer = null;
-
-document.getElementById("btnOpenMemo").addEventListener("click", () => {
-  stopListening(true);
-  memoTextarea.value = state.memo || "";
-  memoSaveIndicator.textContent = "自動保存済み";
-  memoModal.classList.add("open");
-});
-
-document.getElementById("btnCloseMemo").addEventListener("click", () => {
-  state.memo = memoTextarea.value;
-  saveState();
-  memoModal.classList.remove("open");
-});
-
-memoTextarea.addEventListener("input", () => {
-  memoSaveIndicator.textContent = "保存中...";
-  memoSaveIndicator.style.color = "var(--muted)";
-  clearTimeout(memoSaveTimer);
-  memoSaveTimer = setTimeout(() => {
-    state.memo = memoTextarea.value;
-    saveState();
-    memoSaveIndicator.textContent = "自動保存済み ✓";
-    memoSaveIndicator.style.color = "var(--success)";
-  }, 250);
-});
-
-document.getElementById("btnCopyMemo").addEventListener("click", () => {
-  memoTextarea.select();
-  document.execCommand("copy");
-  showToast("メモの内容をコピーしました");
-});
-
-// ==========================================
-// 既存イベントリスナー設定
+// イベントリスナー設定
 // ==========================================
 
 // 音声自動再生ON/OFFトグル（カードめくり用）
@@ -2376,8 +1901,7 @@ document.getElementById("btnToggleAudio").addEventListener("click", () => {
   if (state.audioAuto) {
     showToast("🔊 自動音声をONにしました");
     if (state.mode === "card" && queue[queuePos] && !completedSession) {
-      const enRate = Number(state.listenOpts.enRate) || 1.0;
-      speakSingle(queue[queuePos].word, "en-US", enRate, false);
+      speakSingle(queue[queuePos].word, "en-US", 1.0, false);
     }
   } else {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -2389,8 +1913,7 @@ document.getElementById("btnToggleAudio").addEventListener("click", () => {
 document.getElementById("btnSpeakWord").addEventListener("click", (e) => {
   e.stopPropagation();
   if (queue[queuePos]) {
-    const enRate = Number(state.listenOpts.enRate) || 1.0;
-    speakSingle(queue[queuePos].word, "en-US", enRate, true);
+    speakSingle(queue[queuePos].word, "en-US", 1.0, true);
   }
 });
 
@@ -2399,8 +1922,7 @@ document.getElementById("btnSpeakExample").addEventListener("click", (e) => {
   e.stopPropagation();
   const w = queue[queuePos];
   if (w && w.exEn) {
-    const enRate = Number(state.listenOpts.enRate) || 1.0;
-    speakSingle(w.exEn, "en-US", enRate, true);
+    speakSingle(w.exEn, "en-US", 1.0, true);
   } else {
     showToast("例文が登録されていません");
   }
@@ -2409,8 +1931,7 @@ document.getElementById("btnSpeakExample").addEventListener("click", (e) => {
 // 4択モードの手動再生ボタン
 document.getElementById("btnQuizSpeak").addEventListener("click", () => {
   if (quizList[quizPos]) {
-    const enRate = Number(state.listenOpts.enRate) || 1.0;
-    speakSingle(quizList[quizPos].word, "en-US", enRate, true);
+    speakSingle(quizList[quizPos].word, "en-US", 1.0, true);
   }
 });
 
@@ -2500,13 +2021,8 @@ document.getElementById("listenGapSelect").addEventListener("change", (e) => {
   saveState();
 });
 
-document.getElementById("listenEnRateSelect").addEventListener("change", (e) => {
-  state.listenOpts.enRate = parseFloat(e.target.value) || 1.0;
-  saveState();
-});
-
-document.getElementById("listenJaRateSelect").addEventListener("change", (e) => {
-  state.listenOpts.jaRate = parseFloat(e.target.value) || 1.0;
+document.getElementById("listenRateSelect").addEventListener("change", (e) => {
+  state.listenOpts.rate = parseFloat(e.target.value) || 1.0;
   saveState();
 });
 
@@ -2563,14 +2079,13 @@ document.getElementById("btnFinishWeakQuiz").addEventListener("click", () => {
 });
 
 document.getElementById("btnNextRound").addEventListener("click", () => {
-  const rangeKey = getActiveRangeKey();
-  const cur = state.rounds[rangeKey] || 1;
-  state.rounds[rangeKey] = cur + 1;
+  const cur = state.rounds[state.rangeIndex] || 1;
+  state.rounds[state.rangeIndex] = cur + 1;
   state.mode = "card";
   saveState();
   buildQueue(true);
   renderAll();
-  showToast(`第${state.rounds[rangeKey]}周目を開始します`);
+  showToast(`第${state.rounds[state.rangeIndex]}周目を開始します`);
 });
 
 document.getElementById("btnRestartSameRound").addEventListener("click", () => {
@@ -2637,7 +2152,6 @@ document.getElementById("btnReplaceWords").addEventListener("click", () => {
   }
   state.words = parsed;
   state.rangeIndex = 0;
-  state.customRange = null;
   state.status = {};
   state.mode = "card";
   saveState();
@@ -2691,12 +2205,7 @@ document.getElementById("btnRestoreBackup").addEventListener("click", () => {
     }
     state = Object.assign(defaultState(), parsed);
     state.listenOpts = Object.assign(defaultState().listenOpts, parsed.listenOpts || {});
-    if (parsed.listenOpts && typeof parsed.listenOpts.rate === "number") {
-      if (typeof parsed.listenOpts.enRate !== "number") state.listenOpts.enRate = parsed.listenOpts.rate;
-      if (typeof parsed.listenOpts.jaRate !== "number") state.listenOpts.jaRate = parsed.listenOpts.rate;
-    }
     state.voicePrefs = Object.assign(defaultState().voicePrefs, parsed.voicePrefs || {});
-    if (typeof state.memo !== "string") state.memo = "";
     resolveSelectedVoices();
     populateVoiceDropdowns();
     saveState();
@@ -2738,12 +2247,12 @@ document.getElementById("selectJaVoice").addEventListener("change", (e) => {
 
 document.getElementById("btnTestEnVoice").addEventListener("click", () => {
   resolveSelectedVoices();
-  speakSingle("Please follow my instructions.", "en-US", Number(state.listenOpts.enRate) || 1.0, true);
+  speakSingle("Please follow my instructions.", "en-US", Number(state.listenOpts.rate) || 1.0, true);
 });
 
 document.getElementById("btnTestJaVoice").addEventListener("click", () => {
   resolveSelectedVoices();
-  speakSingle("〜の後に続く、〜に従う", "ja-JP", Number(state.listenOpts.jaRate) || 1.0, true);
+  speakSingle("〜の後に続く、〜に従う", "ja-JP", Number(state.listenOpts.rate) || 1.0, true);
 });
 
 let resetConfirmPending = false;
