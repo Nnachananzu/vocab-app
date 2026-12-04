@@ -1800,6 +1800,7 @@ function renderCard() {
   document.getElementById("exampleJa").textContent = w.exJa || "";
 
   document.getElementById("meaningBox").classList.toggle("visible", revealed);
+  document.getElementById("tapHint").textContent = "カードをタップして意味を表示";
   document.getElementById("tapHint").classList.toggle("hidden", revealed);
   document.getElementById("exampleBox").classList.toggle("visible", revealed && exampleShown);
   document.getElementById("exampleToggleBtn").textContent = exampleShown ? "例文を隠す" : "例文を見る";
